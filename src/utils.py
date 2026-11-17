@@ -7,9 +7,10 @@ so statistics never need detection to run again.
 Filtering is staged: each stage saves an *instance* (a Parquet file under
 ``data/instances/``) and the next stage filters that file::
 
-    all skills (artifacts) --language--> 01_english_skills.parquet --next filter--> 02_....parquet
+    all skills (artifacts) --language--> 01_english_skills.parquet
+                           --dedup-----> 02_unique_english_skills.parquet --next filter--> 03_....parquet
 
-    db.save_filtered(ENGLISH_SKILLS_PATH, INSTANCES_DIR / "02_<name>.parquet", lambda r: ...)
+    db.save_filtered(UNIQUE_SKILLS_PATH, INSTANCES_DIR / "03_<name>.parquet", lambda r: ...)
 """
 
 from __future__ import annotations
@@ -26,10 +27,14 @@ from skills_db import DEFAULT_PARQUET_DIR, SkillsDB
 # One row per skill with content: detected language, share, confidence, kept (= selected language).
 LANGUAGES_PATH = DEFAULT_PARQUET_DIR / "skill_languages.parquet"
 ARTIFACTS_PATH = DEFAULT_PARQUET_DIR / "artifacts.parquet"
+REPOS_PATH = DEFAULT_PARQUET_DIR / "repos.parquet"
 
 # Saved instances: the output of each filter stage, input of the next one.
 INSTANCES_DIR = DEFAULT_PARQUET_DIR.parent / "instances"
 ENGLISH_SKILLS_PATH = INSTANCES_DIR / "01_english_skills.parquet"
+UNIQUE_SKILLS_PATH = INSTANCES_DIR / "02_unique_english_skills.parquet"
+DUPLICATES_PATH = INSTANCES_DIR / "02_removed_duplicates.parquet"  # which copy was removed, which was kept
+DEDUP_SUMMARY_PATH = INSTANCES_DIR / "02_dedup_summary.csv"  # the numbers of the dedup step
 
 log = logging.getLogger(__name__)
 
@@ -186,3 +191,119 @@ def save_english_skills(
     tmp.replace(path)
     log.info("saved English skills instance -> %s", path)
     return path
+
+
+# --------------------------------------------------------------------------- stage 2: duplicates
+
+# How two skills count as duplicates, in the order the dedup notebook applies them.
+# "combined" (column dedup_key) is what is actually removed: same file_sha OR same cleaned text.
+DEDUP_METHODS = {
+    "file_sha": ("file_sha", "identical bytes (the git file hash already in the dataset)"),
+    "clean_hash": ("clean_hash", "identical text after cleaning line endings, trailing spaces, blank lines, BOM"),
+    "combined": ("dedup_key", "same file_sha or same cleaned text (used to remove duplicates)"),
+}
+
+# The cleaning behind clean_hash, as a DuckDB macro: drop carriage returns (Windows
+# line endings) and BOMs, drop spaces/tabs at line ends, collapse 3+ newlines into
+# one blank line, trim the ends. Everything else must match exactly.
+_CLEAN_MACRO = r"""
+CREATE OR REPLACE TEMP MACRO skill_clean(t) AS trim(
+    regexp_replace(
+        regexp_replace(replace(replace(t, chr(13), ''), chr(65279), ''), '[ \t]+(\n|$)', '\1', 'g'),
+        '\n{3,}', chr(10) || chr(10), 'g'),
+    chr(10) || chr(32) || chr(9));
+"""
+
+# Which copy of a duplicate group is kept: the earliest first commit, then the
+# oldest repository, then the most stars, then alphabetical (always decides).
+KEEP_ORDER = "first_commit_at NULLS LAST, repo_created_at NULLS LAST, stars DESC NULLS LAST, repo_full_name, path"
+
+
+def skill_hashes(db: SkillsDB, source: str | Path = ENGLISH_SKILLS_PATH) -> duckdb.DuckDBPyRelation:
+    """Clean every skill's text in ``source`` and hash it (sha256), next to its ``file_sha``.
+
+    Materialised as the temp table ``skill_hashes``, one row per skill:
+    key, ``name``, ``file_sha``, ``content_sha_ok``, ``clean_hash``, ``dedup_key``
+    (shared by skills with the same file_sha or the same clean_hash), ``raw_chars`` and
+    ``has_crlf`` (to see what cleaning changed), and the fields ``KEEP_ORDER`` uses.
+    Reads all the skill text once.
+    """
+    db.con.execute(_CLEAN_MACRO)
+    db.con.execute(
+        """
+        CREATE OR REPLACE TEMP TABLE skill_hashes AS
+        WITH hashed AS (
+            SELECT s.repo_full_name, s.path, s.name, s.file_sha, s.content_sha_ok,
+                   s.first_commit_at, r.created_at AS repo_created_at, r.stars,
+                   length(s.content)               AS raw_chars,
+                   contains(s.content, chr(13))    AS has_crlf,
+                   sha256(skill_clean(s.content))  AS clean_hash
+            FROM read_parquet(?) s
+            LEFT JOIN read_parquet(?) r ON r.full_name = s.repo_full_name
+        )
+        SELECT *,
+               -- skills with the same file_sha join one clean_hash group, so a duplicate
+               -- by either method ends up in the same group
+               CASE WHEN file_sha IS NULL THEN clean_hash
+                    ELSE min(clean_hash) OVER (PARTITION BY file_sha) END AS dedup_key
+        FROM hashed
+        """,
+        [str(source), str(REPOS_PATH)],
+    )
+    return db.con.table("skill_hashes")
+
+
+def dedup_counts(db: SkillsDB) -> duckdb.DuckDBPyRelation:
+    """Per method in ``DEDUP_METHODS``: skills, duplicates (copies beyond the first),
+    unique skills left, duplicate groups, largest group. Needs ``skill_hashes()`` first."""
+    parts = []
+    for step, (method, (column, same_when)) in enumerate(DEDUP_METHODS.items(), 1):
+        same_when = same_when.replace("'", "''")
+        parts.append(
+            f"""
+            SELECT {step} AS step, '{method}' AS method, '{same_when}' AS duplicate_when,
+                   sum(n) AS skills,
+                   sum(CASE WHEN h IS NOT NULL THEN n - 1 ELSE 0 END) AS duplicates,
+                   count(*) FILTER (WHERE h IS NOT NULL AND n > 1) AS duplicate_groups,
+                   max(CASE WHEN h IS NOT NULL THEN n END) AS largest_group
+            FROM (SELECT {column} AS h, count(*) AS n FROM skill_hashes GROUP BY 1)
+            """
+        )
+    return db.sql(
+        f"""
+        SELECT step, method, duplicate_when, skills, duplicates,
+               round(100.0 * duplicates / skills, 2) AS duplicates_pct,
+               skills - duplicates AS unique_skills, duplicate_groups, largest_group
+        FROM ({' UNION ALL '.join(parts)})
+        ORDER BY step
+        """
+    )
+
+
+def duplicate_skills(db: SkillsDB) -> duckdb.DuckDBPyRelation:
+    """The skills to remove: every member of a duplicate group (``dedup_key``) except the kept copy.
+
+    One row per removed skill, with the group size, the kept copy's key, and
+    ``identical_to_kept``: whether its bytes equal the kept copy's (same file_sha)
+    or it only matched after cleaning. Needs ``skill_hashes()`` first.
+    """
+    return db.sql(
+        f"""
+        SELECT repo_full_name, path, name, file_sha, clean_hash, dedup_key, group_size,
+               kept_repo_full_name, kept_path,
+               file_sha IS NOT DISTINCT FROM kept_file_sha AS identical_to_kept
+        FROM (
+            SELECT *,
+                   count(*) OVER grp                        AS group_size,
+                   row_number() OVER ordered                AS rank_in_group,
+                   first_value(repo_full_name) OVER ordered AS kept_repo_full_name,
+                   first_value(path) OVER ordered           AS kept_path,
+                   first_value(file_sha) OVER ordered       AS kept_file_sha
+            FROM skill_hashes
+            WHERE dedup_key IS NOT NULL
+            WINDOW grp AS (PARTITION BY dedup_key),
+                   ordered AS (PARTITION BY dedup_key ORDER BY {KEEP_ORDER})
+        )
+        WHERE rank_in_group > 1
+        """
+    )
