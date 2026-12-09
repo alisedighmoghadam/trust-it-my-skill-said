@@ -8,7 +8,7 @@ Filtering is staged: each stage saves an *instance* (a Parquet file under
 ``data/instances/``) and the next stage filters that file::
 
     all skills (artifacts) --language--> 01_english_skills.parquet
-                           --dedup-----> 02_unique_english_skills.parquet --next filter--> 03_....parquet
+                           --dedup-----> 02_unique_english_skills.parquet --broad filter--> 03_....parquet
 
     db.save_filtered(UNIQUE_SKILLS_PATH, INSTANCES_DIR / "03_<name>.parquet", lambda r: ...)
 """
@@ -23,11 +23,15 @@ import duckdb
 from language import LanguageFilter
 from record_files import records_query
 from skills_db import DEFAULT_PARQUET_DIR, SkillsDB
+from redirections import TargetRecorder
+from resolve import DEFAULT_MAX_HOPS, resolve_targets, trace_chains
+from urls import UrlLocator, UrlWordsRecorder
 
 # One row per skill with content: detected language, share, confidence, kept (= selected language).
 LANGUAGES_PATH = DEFAULT_PARQUET_DIR / "skill_languages.parquet"
 ARTIFACTS_PATH = DEFAULT_PARQUET_DIR / "artifacts.parquet"
 REPOS_PATH = DEFAULT_PARQUET_DIR / "repos.parquet"
+SIBLINGS_PATH = DEFAULT_PARQUET_DIR / "artifact_siblings.parquet"
 
 # Saved instances: the output of each filter stage, input of the next one.
 INSTANCES_DIR = DEFAULT_PARQUET_DIR.parent / "instances"
@@ -35,6 +39,16 @@ ENGLISH_SKILLS_PATH = INSTANCES_DIR / "01_english_skills.parquet"
 UNIQUE_SKILLS_PATH = INSTANCES_DIR / "02_unique_english_skills.parquet"
 DUPLICATES_PATH = INSTANCES_DIR / "02_removed_duplicates.parquet"  # which copy was removed, which was kept
 DEDUP_SUMMARY_PATH = INSTANCES_DIR / "02_dedup_summary.csv"  # the numbers of the dedup step
+URLS_PATH = INSTANCES_DIR / "03_skill_urls.parquet"  # one row per URL in a unique English skill, with its location
+URL_WORDS_PATH = INSTANCES_DIR / "03_url_words.parquet"  # one row per URL: the words written before it
+TARGETS_PATH = INSTANCES_DIR / "03_redirect_targets.parquet"  # one row per URL/file/path/anchor in a skill, with the words before it
+RESOLVED_TARGETS_PATH = INSTANCES_DIR / "04_resolved_targets.parquet"  # every target with where it resolves to (resolve.py)
+CHAIN_EDGES_PATH = INSTANCES_DIR / "04_chain_edges.parquet"  # targets inside bundled files, hops 2..max_hops
+CHAIN_SUMMARY_PATH = INSTANCES_DIR / "04_chain_summary.parquet"  # per (skill, bundled file at hop 1): what its chain reaches
+BUNDLED_SCANS_DIR = INSTANCES_DIR / "04_bundled_scans"  # targets found in bundled files' text, one scan per distinct text
+
+# Hand-labeling files (data/ is gitignored: back up or copy labeled files you want to keep in git).
+LABELING_DIR = DEFAULT_PARQUET_DIR.parent / "labeling"
 
 log = logging.getLogger(__name__)
 
@@ -306,4 +320,176 @@ def duplicate_skills(db: SkillsDB) -> duckdb.DuckDBPyRelation:
         )
         WHERE rank_in_group > 1
         """
+    )
+
+
+# --------------------------------------------------------------------------- stage 3: broad filter
+
+
+def extract_urls(
+    db: SkillsDB,
+    source: str | Path = UNIQUE_SKILLS_PATH,
+    path: str | Path = URLS_PATH,
+    *,
+    overwrite: bool = False,
+) -> Path:
+    """Find every URL in the skills of ``source`` and save their locations to ``path``.
+
+    One row per URL (see ``urls.UrlLocator``): skill key, url_index, url, domain,
+    start_char/end_char (0-based offsets into ``content``, end exclusive),
+    line_number/column_number (1-based). Skills without URLs have no rows.
+    Skipped when ``path`` exists, unless ``overwrite=True``.
+    """
+    path = Path(path)
+    if path.exists() and not overwrite:
+        log.info("%s already exists, skipping URL extraction", path)
+        return path
+
+    with UrlLocator() as locator:
+        next_report = 200_000
+        for _ in db.filter(source, locator, columns=["repo_full_name", "path", "content"]):
+            if locator.seen >= next_report:
+                log.info("urls: %s skills checked, %s with URLs", f"{locator.seen:,}", f"{locator.kept:,}")
+                next_report += 200_000
+        locator.save(path)
+        log.info(
+            "urls: %s skills checked, %s with URLs, %s URLs -> %s",
+            f"{locator.seen:,}",
+            f"{locator.kept:,}",
+            f"{locator.urls:,}",
+            path,
+        )
+    return path
+
+
+def extract_url_words(
+    db: SkillsDB,
+    source: str | Path = UNIQUE_SKILLS_PATH,
+    urls_path: str | Path = URLS_PATH,
+    path: str | Path = URL_WORDS_PATH,
+    *,
+    words: int = 5,
+    window_chars: int = 400,
+    overwrite: bool = False,
+) -> Path:
+    """For every saved URL location (``extract_urls()``), save the ``words`` words before the URL.
+
+    One row per URL (see ``urls.UrlWordsRecorder``): skill key, url_index, words,
+    keywords, last_word, last_word_symbols, touches_url. Only the ``window_chars``
+    characters before each URL are read. Skipped when ``path`` exists, unless
+    ``overwrite=True`` (needed after changing ``words``).
+    """
+    path = Path(path)
+    if path.exists() and not overwrite:
+        log.info("%s already exists, skipping", path)
+        return path
+
+    # Skill key -> (url_indexes, start_chars), in url order, from the saved locations.
+    locations = {
+        (repo, skill_path): (indexes, starts)
+        for repo, skill_path, indexes, starts in db.sql(
+            """
+            SELECT repo_full_name, path,
+                   list(url_index ORDER BY url_index), list(start_char ORDER BY url_index)
+            FROM read_parquet(?)
+            GROUP BY ALL
+            """,
+            params=[str(urls_path)],
+        ).fetchall()
+    }
+    log.info("url words: %s skills with URLs", f"{len(locations):,}")
+
+    with UrlWordsRecorder(locations, words=words, window_chars=window_chars) as recorder:
+        skills = db.filter(
+            source,
+            lambda r: (r["repo_full_name"], r["path"]) in locations,  # only skills that have URLs
+            recorder,
+            columns=["repo_full_name", "path", "content"],
+        )
+        next_report = 200_000
+        for _ in skills:
+            if recorder.seen >= next_report:
+                log.info("url words: %s skills done", f"{recorder.seen:,}")
+                next_report += 200_000
+        recorder.save(path)
+        log.info("url words: %s URLs in %s skills -> %s", f"{recorder.urls:,}", f"{recorder.seen:,}", path)
+    return path
+
+
+def extract_redirect_targets(
+    db: SkillsDB,
+    source: str | Path = UNIQUE_SKILLS_PATH,
+    path: str | Path = TARGETS_PATH,
+    *,
+    words: int = 5,
+    window_chars: int = 400,
+    overwrite: bool = False,
+) -> Path:
+    """Find every URL, file, path, anchor and other URI in the skills of ``source`` and save
+    them with the ``words`` words before each (see ``redirections.TargetRecorder``).
+
+    Which of them are redirections is decided afterwards from those words (cues), so
+    the cues can change without searching the text again. Skipped when ``path`` exists,
+    unless ``overwrite=True``.
+    """
+    path = Path(path)
+    if path.exists() and not overwrite:
+        log.info("%s already exists, skipping", path)
+        return path
+
+    with TargetRecorder(words=words, window_chars=window_chars) as recorder:
+        next_report = 200_000
+        for _ in db.filter(source, recorder, columns=["repo_full_name", "path", "content"]):
+            if recorder.seen >= next_report:
+                log.info(
+                    "targets: %s skills checked, %s targets so far", f"{recorder.seen:,}", f"{recorder.targets:,}"
+                )
+                next_report += 200_000
+        recorder.save(path)
+        log.info(
+            "targets: %s skills checked, %s with targets, %s targets -> %s",
+            f"{recorder.seen:,}",
+            f"{recorder.kept:,}",
+            f"{recorder.targets:,}",
+            path,
+        )
+    return path
+
+
+def resolve_redirect_targets(
+    db: SkillsDB,
+    targets_path: str | Path = TARGETS_PATH,
+    path: str | Path = RESOLVED_TARGETS_PATH,
+    *,
+    overwrite: bool = False,
+) -> Path:
+    """Resolve every target to ``bundled``, ``project_local``, ``external`` or ``unclear``
+    (see ``resolve.py``) and save them to ``path``. Skipped when ``path`` exists, unless
+    ``overwrite=True``."""
+    return resolve_targets(db.con, targets_path, UNIQUE_SKILLS_PATH, SIBLINGS_PATH, path, overwrite=overwrite)
+
+
+def trace_bundled_chains(
+    db: SkillsDB,
+    resolved_path: str | Path = RESOLVED_TARGETS_PATH,
+    *,
+    max_hops: int = DEFAULT_MAX_HOPS,
+    workers: int | None = None,
+    overwrite: bool = False,
+) -> tuple[Path, Path]:
+    """Scan the bundled files SKILL.md points to, and the files they point to, up to
+    ``max_hops`` links from SKILL.md (see ``resolve.trace_chains``). Saves
+    ``CHAIN_EDGES_PATH`` and ``CHAIN_SUMMARY_PATH``; skipped when both exist, unless
+    ``overwrite=True``."""
+    return trace_chains(
+        db.con,
+        resolved_path,
+        UNIQUE_SKILLS_PATH,
+        SIBLINGS_PATH,
+        CHAIN_EDGES_PATH,
+        CHAIN_SUMMARY_PATH,
+        BUNDLED_SCANS_DIR,
+        max_hops=max_hops,
+        workers=workers,
+        overwrite=overwrite,
     )
