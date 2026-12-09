@@ -1,0 +1,47 @@
+
+\paragraph{Source and collection}
+We use GitSkills~\cite{gitskills}, one of the two datasets of the MSR 2027 Mining Challenge. Its authors collected every \texttt{SKILL.md} file in public GitHub repositories in July 2026: 3,797,117 files in 282,200 repositories, each with its path, git blob hash, front matter (name, description), commit history and repository metadata. Only 1,877,981 blob hashes are distinct, so 50.5\% of the files are exact copies of another file; the text is stored once per distinct file (plus 2,367 copies). For one representative folder per distinct file, the dataset lists the bundled files (7,264,865 entries, 5,858,945 of them files) and stores the text of 3,508,393; text is missing for binary files, files over 100\,KB, and files beyond the first 100 of a folder. GitSkills ships as one 44\,GB SQLite file, which we export to Parquet and query with DuckDB~\cite{duckdb}.
+
+\paragraph{Cleaning}
+Two filters produce the skills we analyze (Table~\ref{tab:data}). First, an offline language detector~\cite{lingua} labels each file's prose, after removing code, URLs, paths and identifiers, which look English in any language; we keep the 86.1\% whose prose is at least half English, since our labels and prompts are English (Chinese, 5.9\%, is the largest group left out). Second, GitSkills merges only byte-identical copies, so we also hash the text after normalizing line endings, trailing spaces, blank lines and byte-order marks. This removes 37,381 near-copies (2.3\%), mostly Windows line-ending variants, keeping the oldest copy; the removed copies stay in a side table so that RQ1's copy counts include them.
+
+\paragraph{Quality}
+Of the unique English skills, 86.9\% have valid front matter and 12.1\% have a folder listing that the miner cut short. A bundled file without stored text is labelled \emph{unseen}, not negative, and since folders are recorded for one representative per distinct \texttt{SKILL.md}, copy counts for lines in bundled files are estimates.
+
+\begin{table}[t]
+\caption{GitSkills data used for RQ1}
+\label{tab:data}
+\centering
+\footnotesize
+\begin{tabular}{@{}lr@{}}
+\toprule
+\texttt{SKILL.md} files (repositories) & 3,797,117 (282,200)\\
+Distinct files (exact copies merged) & 1,877,981\\
+Files with text (language checked) & 1,880,329\\
+\quad English prose ($\geq$50\%) & 1,618,095\\
+\quad \textbf{Unique English skills} (no near-copies) & \textbf{1,580,714}\\
+\quad \quad in repositories & 208,995\\
+\midrule
+\multicolumn{2}{@{}l}{\emph{Unique English skills}}\\
+with bundled files / references / scripts & 36.4 / 26.1 / 11.1\%\\
+median \texttt{SKILL.md} length (characters) & 4,934\\
+with $\geq$1 target (URL, file, path) & 1,330,717 (84.2\%)\\
+with $\geq$1 URL & 452,425 (28.6\%)\\
+\midrule
+Bundled-file entries (with stored text) & 7,264,865 (3,508,393)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/copies_ccdf.pdf}
+\caption{Exact copies per distinct \texttt{SKILL.md} file on GitHub (log--log). 20.7\% of distinct files have at least two copies and 35,768 have at least ten.}
+\label{fig:copies}
+\end{figure}
+
+\paragraph{Statistics}
+More than a third of the skills bundle files, so an instruction can live outside \texttt{SKILL.md} (Table~\ref{tab:data}). Copying is skewed (Fig.~\ref{fig:copies}): the most copied file, the \texttt{pdf} skill, has 1,409 copies, and \texttt{mcp-builder} has 745 copies in 555 repositories, so one line in a popular skill reaches hundreds of repositories.
+
+\paragraph{Our own data}
+We are hand-labelling 200 targets drawn from these skills (Section~\ref{sec:experiment}). For RQ2 we will use CIPR's 20 poisoned repositories~\cite{cipr}, IssueTrojanBench~\cite{issuetrojanbench} if issue-based injections are needed, and our own run logs and before/after copies of each skill folder.

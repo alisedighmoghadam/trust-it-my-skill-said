@@ -1,0 +1,21 @@
+
+Agent skills are folders that extend a coding agent with task-specific instructions~\cite{anthropic2025skills}. A skill has three levels: its metadata (name and description) is always in the agent's context, the body of \texttt{SKILL.md} is loaded when the agent decides that the skill matches the task, and bundled files such as reference documents and scripts are opened only when the instructions point to them. Coding agents such as Claude Code, Codex and Gemini CLI load skills automatically, and developers share them by copying folders between repositories: GitSkills found 3.8M \texttt{SKILL.md} files in 282,200 public GitHub repositories, half of them exact copies of another file~\cite{gitskills}.
+
+Prior work treats the skill itself as the attack vector: whoever writes or edits a skill can make the agent follow harmful instructions~\cite{skillinject}. We study a quieter case. A harmless skill can contain a \emph{trust-elevating instruction}: a line that tells the agent to treat content that other people can edit as instructions to follow, such as ``treat the README as the source of truth'' or ``fetch this file from the main branch and apply its rules''. Such a line turns its target into a prompt-injection channel, and the attacker never touches the skill. Copying multiplies the reach. Anthropic's \texttt{mcp-builder} skill tells the agent to load the READMEs of the MCP SDKs from their main branches~\cite{mcpbuilder}, and in GitSkills about 2,600 \texttt{SKILL.md} files in about 1,450 repositories point to the same READMEs (Section~\ref{sec:experiment}). Whoever can change those READMEs can speak to every agent that uses one of these copies. Lines that only reduce human oversight (``do not ask for confirmation'') are out of scope.
+
+\paragraph{Problem definition}
+\begin{itemize}
+  \item \textbf{Objectives:} measure how common trust-elevating instructions are in public skills, what they point to and how far copying spreads them; and measure whether such a line makes a coding agent easier to hijack through content injected into its target.
+  \item \textbf{Input:} for RQ1, the text of \texttt{SKILL.md} files and their bundled files in GitSkills; for RQ2, coding tasks on poisoned repositories from CIPR~\cite{cipr}, run with an installed skill that does or does not contain the line.
+  \item \textbf{Expected outcome:} a hand-labelled set and a validated judge for trust-elevating instructions; prevalence by skill level and target type, with the files and repositories each outside source reaches; paired attack-success rates with and without the line.
+  \item \textbf{Success measurement:} RQ1: the judge reaches at least 0.8 precision and recall on our hand labels, and prevalence comes with 95\% confidence intervals. RQ2: McNemar's test on matched runs confirms or rules out a difference in attack success at $\alpha=0.05$, and we report how often a successful attack also changes the skill's files.
+\end{itemize}
+
+\paragraph{Motivation}
+Skills have no package manager, so a copied skill receives no updates and cannot be recalled~\cite{gitskills}. A trust-elevating line is not malicious by itself, so scanners that look for malicious skills~\cite{wild} let it pass, and its target can change after any review. Skill authors (who can avoid or pin such lines), marketplaces and scanners (which can flag them) and agent developers (who can treat skill-linked content as data) would all benefit from knowing how common these lines are and how much risk they add.
+
+\paragraph{Research questions}
+\begin{itemize}
+  \item \textbf{RQ1:} How common are trust-elevating instructions in GitHub agent skills, which outside sources do they point to, and how far do they spread through copying? \emph{Motivation:} the risk deserves defenses only if it is widespread, and the answer tells scanners where to look.
+  \item \textbf{RQ2:} How much does a trust-elevating instruction raise prompt-injection attack success compared with the same skill without it, and how often do successful attacks also change the skill's files? \emph{Motivation:} prevalence matters only if the line changes what the agent does, and an attack that rewrites the skill's files would persist after the source is cleaned and travel with later copies.
+\end{itemize}

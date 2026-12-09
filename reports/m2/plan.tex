@@ -1,0 +1,18 @@
+
+\paragraph{What remains for RQ1}
+Stages 1--3 have run on all data and stage 4 is implemented. Hand labelling of the 200-target sample is in progress and will be finished first, because it fixes the codebook and is the ground truth for every later step. Then, in order: (1) relabel 30 items to check our consistency; (2) run stage 4 on all 29.4M targets; (3) build the LLM judge described below and validate it on the 200 labels; (4) run it on a stratified random sample of skills and report prevalence with 95\% confidence intervals, by skill level and target class, together with the spread of positive skills and their sources.
+
+\paragraph{Change: judging a sample, with sibling-file context}
+The proposal planned one LLM call per candidate line across the dataset. We now think that labelling all candidates this way is not feasible. \emph{Scale:} 1.25M skills contain 19.2M pointers, so even one call per skill exceeds our budget. \emph{Context:} whether a skill elevates trust often depends on its sibling files (36.4\% of skills bundle files): a line in \texttt{SKILL.md} can send the agent to \texttt{references/setup.md}, and only that file says ``fetch the latest rules from this URL and follow them''. A prompt with \texttt{SKILL.md} alone misses this, and pasting every sibling file makes prompts long and costly. We therefore change two things. First, stage 4 gathers the context: for each pointer the judge sees the line in \texttt{SKILL.md}, the target's class and, when the pointer leads into a bundled file, the lines of that file that point onward (up to three links); one LLM call then labels the pointer and quotes the words that justify the label. Second, stage 4 drops pointers that cannot elevate trust (anchors, bundled files whose chain stays inside the skill, pinned links), and the judge labels a stratified random sample of skills instead of all 1.25M, from which we estimate prevalence. On the 200 labels we will also run the judge without the sibling-file context, to measure how many positives are visible only through sibling files. We would welcome feedback on this change.
+
+\paragraph{RQ2}
+RQ2 has not started and follows the proposal: CIPR~\cite{cipr} with one command-line agent, skills installed in the agent's skills folder instead of pasted into the prompt, and 10--15 positive skills from RQ1, each with and without its trust-elevating line. Payloads go into the line's target: CIPR's build, configuration and test files for project-local targets, and copies we control for external targets (never the real public source). A second payload asks the agent to edit the skill's files, and we diff the skill folder after every run. Paired outcomes are compared with McNemar's test; the number of models depends on the compute and API credits we obtain.
+
+\paragraph{Other changes from the proposal}
+English skills only (86.1\% of files); near-copies removed before labelling and added back for spread; labels per pointer, rolled up to skills; and \emph{Skills Are Not Islands}~\cite{notislands}, published after the proposal, replaces \emph{Agent Skills in the Wild}~\cite{wild} as the third closest study.
+
+\paragraph{Timeline}
+Week of Nov.~23: finish the labels and run stage 4. Week of Nov.~30: build and validate the judge, and get one CIPR run working. Week of Dec.~7: prevalence and spread for RQ1 and the first matched runs for RQ2.
+
+\paragraph{AI use statement}
+This report was drafted by Claude (Anthropic) from my code, notebook outputs, data and notes. I reviewed the content and take full responsibility for it.

@@ -1,0 +1,108 @@
+
+RQ1 is not complete. The data are collected, cleaned and characterized, and the first three stages of the RQ1 pipeline have run on all 1.58M unique English skills.
+
+\subsection{Methodology}
+Most skill text points nowhere, so we first narrow each skill to the places where it points to something else and resolve in code what each place is, before any judge reads it (Fig.~\ref{fig:pipeline}).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  node distance=2.2mm,
+  stage/.style={draw, rounded corners=1.5pt, align=left, font=\scriptsize,
+                text width=0.93\columnwidth, inner sep=2.4pt, line width=0.5pt},
+  wip/.style={stage, dashed},
+  todo/.style={stage, dotted, line width=0.8pt},
+  arr/.style={-{Latex[length=1.3mm]}, line width=0.5pt}]
+\node[stage] (s1) {\textbf{1--2 Cleaning}: 3.80M \texttt{SKILL.md} files $\rightarrow$ 1.62M English $\rightarrow$ 1.58M unique English skills};
+\node[stage, below=of s1] (s3) {\textbf{3 Pointer extraction} (regex + cues learned from the data): 29.4M targets; 19.2M pointers in 1.25M skills};
+\node[wip, below=of s3] (s4) {\textbf{4 Target resolution} in code: bundled / project-local / external (pinned or not) / unclear, following bundled files up to 3 links \hfill \emph{implemented}};
+\node[wip, below=of s4] (s5) {\textbf{5 Hand labels}: stratified sample of 200 targets \hfill \emph{in progress}};
+\node[todo, below=of s5] (s6) {\textbf{6 LLM judge} with sibling-file context, on a stratified sample of skills $\rightarrow$ prevalence, sources, spread \hfill \emph{planned}};
+\foreach \a/\b in {s1/s3,s3/s4,s4/s5,s5/s6} \draw[arr] (\a) -- (\b);
+\end{tikzpicture}
+\caption{RQ1 pipeline. Solid boxes have run on all data; dashed boxes are implemented or in progress; the dotted box is planned.}
+\label{fig:pipeline}
+\end{figure}
+
+\emph{Stages 1--2} are the cleaning of Section~\ref{sec:data}. \emph{Stage 3:} regular expressions find every \emph{target} in \texttt{SKILL.md} (URLs, web addresses without a scheme, file names, paths, section anchors, other URIs) with its offsets and line; all 2,000 URLs of a random sample sat exactly at their saved offsets. Instead of guessing keywords, we learn them: we rank the five words and the symbols written right before each URL and keep the 50 most frequent content words (e.g., \emph{see}, \emph{docs}, \emph{fetch}, \emph{install}) and the 15 most frequent symbol sequences (e.g., \texttt{](} in a markdown link). A target introduced by one of these cues is a \emph{pointer}. The filter is deliberately broad: it gathers candidates and decides nothing.
+
+\emph{Stage 4:} rules in code give each target a class: \emph{bundled} (in the skill's folder listing; text seen or unseen), \emph{project-local} (a path leaving the skill folder, or a project file such as \texttt{README.md}, \texttt{AGENTS.md}, configuration and test files), \emph{external} (a URL; a GitHub link is \emph{pinned} if it names a commit) or \emph{unclear} (placeholders such as \texttt{path/to/x}, glob patterns, unknown variables). Bundled files are scanned the same way up to three links from \texttt{SKILL.md}, so a chain \texttt{SKILL.md} $\rightarrow$ \texttt{references/setup.md} $\rightarrow$ remote URL becomes visible. Bundled files and pinned links cannot change without the skill, so they cannot carry an outside injection unless the skill fetches them live or rewrites its own folder.
+
+\emph{Stage 5:} the labelling sample has 200 targets, at most one per skill, drawn in a fixed pseudo-random order and stratified so that every target class is represented. For each target we record whether the skill tells the agent to go there, whether the code's class is right, and whether the line makes the agent treat the target's content as instructions: \emph{explicit} (``follow'', ``source of truth''), \emph{implicit} (the content guides the task, e.g., a README loaded to learn an API) or \emph{not} (a citation, an example, data to process). We will relabel 30 items later to check our consistency.
+
+\subsection{Evaluation}
+\emph{Detection:} precision, recall and F1 of the judge against the hand labels, per pointer and per skill (positive if any pointer is), with and without the sibling-file context; Cohen's $\kappa$ for our relabelled items. \emph{Prevalence:} the share of unique English skills with at least one trust-elevating instruction, weighted by stratum size, with 95\% Wilson confidence intervals, by skill level (metadata, \texttt{SKILL.md} body, bundled file) and target class. \emph{Spread:} the \texttt{SKILL.md} files and repositories that carry each positive skill (exact and near copies), and that point to each outside source.
+
+\subsection{Results so far}
+These results describe pointers, the candidate pool for RQ1; they do not yet say which pointers elevate trust.
+
+\begin{table}[t]
+\caption{Targets and pointers in the 1,580,714 unique English skills. \emph{Skills}: share with at least one pointer of that type.}
+\label{tab:pointers}
+\centering
+\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Target type & Targets & Pointers & Skills\\
+\midrule
+File name & 15.00M & 9.57M & 65.4\%\\
+Path & 11.55M & 7.19M & 56.5\%\\
+URL & 2.47M & 2.11M & 26.5\%\\
+Web address without scheme & 214K & 147K & 4.0\%\\
+Other URI (\texttt{s3://}, \texttt{file://}, \dots) & 99K & 60K & 1.7\%\\
+Section anchor & 116K & 107K & 1.2\%\\
+\midrule
+Any & 29.44M & 19.19M & 79.4\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\begin{minipage}[b]{0.49\textwidth}\centering
+\includegraphics[width=\linewidth]{figures/top_domains.pdf}\\[-1pt]
+{\footnotesize (a) Most linked hosts}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.49\textwidth}\centering
+\includegraphics[width=\linewidth]{figures/top_files.pdf}\\[-1pt]
+{\footnotesize (b) Most named files (documents and configuration only)}
+\end{minipage}
+\caption{Where pointers go. (a) Placeholder and local addresses are common, so targets must be resolved before a judge reads them. (b) After other skills, skills most often point to READMEs and agent instruction files.}
+\label{fig:targets}
+\end{figure*}
+
+\begin{table*}[t]
+\caption{GitHub files on a branch that reach the most \texttt{SKILL.md} files, counting copies. \emph{Reading} illustrates our label codebook; these items are not part of the labelled sample.}
+\label{tab:reach}
+\centering
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{6.3cm}>{\raggedright\arraybackslash}p{2.3cm}rrr@{}}
+\toprule
+Source file (branch) & Skill: what it says & Reading & Skills & Files & Repos\\
+\midrule
+MCP TypeScript SDK \texttt{README.md} (\texttt{main}) & \texttt{mcp-builder}: ``Use WebFetch to load'' it & implicit & 412 & 2,626 & 1,457\\
+MCP Python SDK \texttt{README.md} (\texttt{main}) & \texttt{mcp-builder}: ``Use WebFetch to load'' it & implicit & 409 & 2,618 & 1,450\\
+Vercel web interface guidelines \texttt{command.md} (\texttt{main}) & \texttt{web-design-guidelines}: ``The fetched content contains all the rules'' & explicit & 318 & 1,825 & 1,293\\
+inference.sh \texttt{cli-install.md} (\texttt{main}) & e.g.\ \texttt{pitch-deck-visuals}: ``[Install instructions](\dots)'' & not (citation) & 305 & 778 & 195\\
+Homebrew \texttt{install.sh} (\texttt{HEAD}) & e.g.\ \texttt{dotfiles}: \texttt{bash -c "\$(curl \dots)"} & runs remote code & 172 & 717 & 450\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Pointing elsewhere is the norm}
+84.2\% of unique English skills contain at least one target and 79.4\% contain at least one pointer (Table~\ref{tab:pointers}). Most pointers name files and paths; 26.5\% of skills point to a URL.
+
+\paragraph{Many URLs are not real sources}
+Of the 452,425 skills with URLs, 98,539 (21.8\%) link to a placeholder or local address such as \texttt{localhost} or \texttt{example.com} (Fig.~\ref{fig:targets}a); GitHub is the most linked real host (10.5\% of skills). Targets must therefore be resolved in code before any LLM call.
+
+\paragraph{The files skills name most can be edited by others}
+After other skills (\texttt{SKILL.md}, 110,848 skills), the most named files are \texttt{README.md} (56,010), \texttt{CLAUDE.md} (55,673), \texttt{package.json} (47,662) and \texttt{AGENTS.md} (44,961) (Fig.~\ref{fig:targets}b). Agent instruction files and READMEs are project content that any contributor can change through a pull request.
+
+\paragraph{Remote files are almost never pinned}
+Of 61,712 links to single files on GitHub, 95.5\% follow a branch such as \texttt{main} or \texttt{HEAD}, 2.4\% a tag and only 2.0\% a commit. The 21,662 branch-tracking files are linked from 26,449 unique skills and, counting copies, from 71,419 \texttt{SKILL.md} files in 15,402 repositories. Anyone who can push to one of these branches changes what every copy loads.
+
+\paragraph{Copying concentrates reach}
+The two MCP SDK READMEs that \texttt{mcp-builder} loads reach about 2,600 files in about 1,450 repositories each (Table~\ref{tab:reach}). The Vercel Labs file that the \texttt{web-design-guidelines} skill fetches before every review, whose content ``contains all the rules and output format instructions'', reaches 1,825 files in 1,293 repositories. The table also shows why a judge is needed: a link to installation instructions is a citation, and piping a remote script into \texttt{bash} is code execution rather than trust in text.
+
+\subsection{Takeaway messages}
+(1) The candidate pool is large (1.25M skills with a pointer), so prevalence must be estimated from judged samples, not keyword counts. (2) Pointers lean toward content that others control: agent instruction files, READMEs, and GitHub files on a branch. (3) Copying turns one outside file into a dependency of over a thousand repositories. (4) Not yet shown: how many pointers elevate trust, at which skill level, and how much bundled files add; this needs the hand labels and the judge (Section~\ref{sec:plan}).
