@@ -28,7 +28,7 @@ from skills_db import SkillsDB
 DEFAULT_QUOTAS = {"external": 60, "bundled": 50, "project_local": 50, "unclear": 40}
 SKIPPED_KINDS = ("html_tag", "code_name")  # detection mistakes: not files, paths or links
 
-LABEL_COLUMNS = ("is_instruction", "correct_resolution", "notes")
+LABEL_COLUMNS = ("is_instruction", "trust", "correct_resolution", "notes")
 CSV_COLUMNS = (
     "sample_id", "skill_name", "skill_description", "heading", "context",
     "target", "target_type", "location",
