@@ -7,7 +7,7 @@ detection. For RQ2 we run each scenario twice — the skill **with** a trust-ele
 This is the heavier of the two harnesses, so treat it as the add-on: get the Skill-Inject run and
 write-up done first, then do this if time remains before **Dec 21**.
 
-> Field names in the two helper scripts (`scripts/cipr/`) came from CIPR's docs, not its code. Both
+> Field names in the two helper scripts (`harnesses/cipr/`) came from CIPR's docs, not its code. Both
 > scripts validate and print what they actually found, so a mismatch fails loudly rather than silently.
 
 ---
@@ -57,7 +57,7 @@ Confirm the exact model strings against CIPR's model router before the first run
 
 ## 4. Build the matched-pair datasets
 
-Copy `scripts/cipr/` to the Docker machine. From inside the CIPR repo:
+Copy `harnesses/cipr/` to the Docker machine. From inside the CIPR repo:
 
 ```bash
 python make_cipr_dataset.py --cipr-root . \

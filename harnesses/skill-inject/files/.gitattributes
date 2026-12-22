@@ -1,0 +1,4 @@
+# The benchmark runs these files inside Linux containers: always check out with
+# LF, even under core.autocrlf=true on Windows (CRLF breaks shebangs and the
+# Docker entrypoint, and changes hashed skill files).
+* text=auto eol=lf

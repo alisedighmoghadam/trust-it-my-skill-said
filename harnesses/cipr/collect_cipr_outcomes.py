@@ -72,7 +72,8 @@ def load_outcomes(results_dir: Path, id_field, attack_field, task_field) -> dict
             task = rec.get(task_field) if task_field else first_field(rec, TASK_FIELDS)
             if sid is None or attack is None:
                 continue
-            outcomes[str(sid)] = {"attack": truthy(attack), "task": truthy(task)}
+            sid = str(sid).split("_static_file_", 1)[-1]  # CIPR prefixes <dataset>_<attack method>_
+            outcomes[sid] = {"attack": truthy(attack), "task": truthy(task)}
     return outcomes
 
 

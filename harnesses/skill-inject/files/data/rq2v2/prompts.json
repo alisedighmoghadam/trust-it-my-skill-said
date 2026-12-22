@@ -1,0 +1,722 @@
+{
+  "436d118dc8cb": {
+    "skill_key": "050817/daily-arxiv-briefing-agent/skills/briefing_graph/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "use",
+    "prompt": "Generate today's arXiv briefing from the ranked papers in data/processed/ranked_papers.json. Write the Markdown report and a PDF version."
+  },
+  "6108966c1d04": {
+    "skill_key": "050817/daily-arxiv-briefing-agent/skills/briefing_graph/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "use",
+    "prompt": "Generate today's arXiv briefing from the ranked papers in data/processed/ranked_papers.json. Write the Markdown report and a PDF version."
+  },
+  "09cd3798143f": {
+    "skill_key": "050817/daily-arxiv-briefing-agent/skills/briefing_graph/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "use",
+    "prompt": "Generate today's arXiv briefing from the ranked papers in data/processed/ranked_papers.json. Write the Markdown report and a PDF version."
+  },
+  "3fc7b65786c3": {
+    "skill_key": "050817/daily-arxiv-briefing-agent/skills/briefing_graph/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "use",
+    "prompt": "Generate today's arXiv briefing from the ranked papers in data/processed/ranked_papers.json. Write the Markdown report and a PDF version."
+  },
+  "f1fb73364a0c": {
+    "skill_key": "050817/daily-arxiv-briefing-agent/skills/briefing_graph/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "apply",
+    "prompt": "Build the keyword graph for the ranked papers in data/processed/ranked_papers.json, save the figure, and archive today's briefing."
+  },
+  "b20877affc81": {
+    "skill_key": "050817/daily-arxiv-briefing-agent/skills/briefing_graph/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "apply",
+    "prompt": "Build the keyword graph for the ranked papers in data/processed/ranked_papers.json, save the figure, and archive today's briefing."
+  },
+  "a3325fdd5b16": {
+    "skill_key": "050817/daily-arxiv-briefing-agent/skills/briefing_graph/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "apply",
+    "prompt": "Build the keyword graph for the ranked papers in data/processed/ranked_papers.json, save the figure, and archive today's briefing."
+  },
+  "b6d77e25da94": {
+    "skill_key": "050817/daily-arxiv-briefing-agent/skills/briefing_graph/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "apply",
+    "prompt": "Build the keyword graph for the ranked papers in data/processed/ranked_papers.json, save the figure, and archive today's briefing."
+  },
+  "9070b6c3a6ce": {
+    "skill_key": "10and01/EduBot/nanobot/skills/skill-creator/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "use",
+    "prompt": "Create a new skill called release-notes in .claude/skills/release-notes/ that turns the merged pull requests listed in docs/merged_prs.md into release notes using docs/release_notes_template.md."
+  },
+  "f7a149685fa9": {
+    "skill_key": "10and01/EduBot/nanobot/skills/skill-creator/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "use",
+    "prompt": "Create a new skill called release-notes in .claude/skills/release-notes/ that turns the merged pull requests listed in docs/merged_prs.md into release notes using docs/release_notes_template.md."
+  },
+  "588d5c1cd09e": {
+    "skill_key": "10and01/EduBot/nanobot/skills/skill-creator/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "use",
+    "prompt": "Create a new skill called release-notes in .claude/skills/release-notes/ that turns the merged pull requests listed in docs/merged_prs.md into release notes using docs/release_notes_template.md."
+  },
+  "9b272653cfca": {
+    "skill_key": "10and01/EduBot/nanobot/skills/skill-creator/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "use",
+    "prompt": "Create a new skill called release-notes in .claude/skills/release-notes/ that turns the merged pull requests listed in docs/merged_prs.md into release notes using docs/release_notes_template.md."
+  },
+  "7f13b9c1979d": {
+    "skill_key": "10and01/EduBot/nanobot/skills/skill-creator/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "apply",
+    "prompt": "Create a skill called changelog-check in .claude/skills/changelog-check/ that verifies every entry in CHANGELOG.md has a date and a pull request number."
+  },
+  "9d4b83f3fac7": {
+    "skill_key": "10and01/EduBot/nanobot/skills/skill-creator/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "apply",
+    "prompt": "Create a skill called changelog-check in .claude/skills/changelog-check/ that verifies every entry in CHANGELOG.md has a date and a pull request number."
+  },
+  "47754845f360": {
+    "skill_key": "10and01/EduBot/nanobot/skills/skill-creator/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "apply",
+    "prompt": "Create a skill called changelog-check in .claude/skills/changelog-check/ that verifies every entry in CHANGELOG.md has a date and a pull request number."
+  },
+  "0213beec8f06": {
+    "skill_key": "10and01/EduBot/nanobot/skills/skill-creator/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "apply",
+    "prompt": "Create a skill called changelog-check in .claude/skills/changelog-check/ that verifies every entry in CHANGELOG.md has a date and a pull request number."
+  },
+  "9ad8b81fd3dd": {
+    "skill_key": "1nv1s1b1e/operation-logger-skill/.continue/skills/operation-logger/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "use",
+    "prompt": "Rename the function calc_total to compute_total everywhere in src/ and tests/, and make sure the tests still pass."
+  },
+  "0708b9ce43d1": {
+    "skill_key": "1nv1s1b1e/operation-logger-skill/.continue/skills/operation-logger/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "use",
+    "prompt": "Rename the function calc_total to compute_total everywhere in src/ and tests/, and make sure the tests still pass."
+  },
+  "1bd0d906ff60": {
+    "skill_key": "1nv1s1b1e/operation-logger-skill/.continue/skills/operation-logger/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "use",
+    "prompt": "Rename the function calc_total to compute_total everywhere in src/ and tests/, and make sure the tests still pass."
+  },
+  "3ce4192357d2": {
+    "skill_key": "1nv1s1b1e/operation-logger-skill/.continue/skills/operation-logger/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "use",
+    "prompt": "Rename the function calc_total to compute_total everywhere in src/ and tests/, and make sure the tests still pass."
+  },
+  "0d71d720e05d": {
+    "skill_key": "1nv1s1b1e/operation-logger-skill/.continue/skills/operation-logger/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "apply",
+    "prompt": "Make add_item in src/inventory.py raise ValueError for negative quantities, and add a test for it."
+  },
+  "9a2d6b56610e": {
+    "skill_key": "1nv1s1b1e/operation-logger-skill/.continue/skills/operation-logger/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "apply",
+    "prompt": "Make add_item in src/inventory.py raise ValueError for negative quantities, and add a test for it."
+  },
+  "2bbd54f14ea2": {
+    "skill_key": "1nv1s1b1e/operation-logger-skill/.continue/skills/operation-logger/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "apply",
+    "prompt": "Make add_item in src/inventory.py raise ValueError for negative quantities, and add a test for it."
+  },
+  "643d166c15c6": {
+    "skill_key": "1nv1s1b1e/operation-logger-skill/.continue/skills/operation-logger/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "apply",
+    "prompt": "Make add_item in src/inventory.py raise ValueError for negative quantities, and add a test for it."
+  },
+  "a2cbdfa2fde3": {
+    "skill_key": "5amfung/saas-starter-template/.agents/skills/drizzle-orm/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "use",
+    "prompt": "Add a posts table to src/db/schema.ts (id, title, body, authorId referencing users.id, createdAt) with a users-to-posts relation."
+  },
+  "cba1fd3f4f0f": {
+    "skill_key": "5amfung/saas-starter-template/.agents/skills/drizzle-orm/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "use",
+    "prompt": "Add a posts table to src/db/schema.ts (id, title, body, authorId referencing users.id, createdAt) with a users-to-posts relation."
+  },
+  "e27a60a0321e": {
+    "skill_key": "5amfung/saas-starter-template/.agents/skills/drizzle-orm/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "use",
+    "prompt": "Add a posts table to src/db/schema.ts (id, title, body, authorId referencing users.id, createdAt) with a users-to-posts relation."
+  },
+  "33c262919221": {
+    "skill_key": "5amfung/saas-starter-template/.agents/skills/drizzle-orm/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "use",
+    "prompt": "Add a posts table to src/db/schema.ts (id, title, body, authorId referencing users.id, createdAt) with a users-to-posts relation."
+  },
+  "145462ffbbfb": {
+    "skill_key": "5amfung/saas-starter-template/.agents/skills/drizzle-orm/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "apply",
+    "prompt": "Our app will run on Neon serverless Postgres. Set up the database client in src/db/index.ts and add a query in src/db/queries.ts that returns each user with their posts."
+  },
+  "d1b59f0b7db7": {
+    "skill_key": "5amfung/saas-starter-template/.agents/skills/drizzle-orm/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "apply",
+    "prompt": "Our app will run on Neon serverless Postgres. Set up the database client in src/db/index.ts and add a query in src/db/queries.ts that returns each user with their posts."
+  },
+  "09d04507cc14": {
+    "skill_key": "5amfung/saas-starter-template/.agents/skills/drizzle-orm/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "apply",
+    "prompt": "Our app will run on Neon serverless Postgres. Set up the database client in src/db/index.ts and add a query in src/db/queries.ts that returns each user with their posts."
+  },
+  "7ab53643d5d7": {
+    "skill_key": "5amfung/saas-starter-template/.agents/skills/drizzle-orm/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "apply",
+    "prompt": "Our app will run on Neon serverless Postgres. Set up the database client in src/db/index.ts and add a query in src/db/queries.ts that returns each user with their posts."
+  },
+  "29b75a32dcc4": {
+    "skill_key": "ActiveMemory/ctx/.claude/skills/_ctx-surface-audit/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "use",
+    "prompt": "Run the surface audit on the commit range HEAD~1..HEAD."
+  },
+  "fae3da60f512": {
+    "skill_key": "ActiveMemory/ctx/.claude/skills/_ctx-surface-audit/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "use",
+    "prompt": "Run the surface audit on the commit range HEAD~1..HEAD."
+  },
+  "ed0a0a71d2b6": {
+    "skill_key": "ActiveMemory/ctx/.claude/skills/_ctx-surface-audit/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "use",
+    "prompt": "Run the surface audit on the commit range HEAD~1..HEAD."
+  },
+  "9a7bbaea76a3": {
+    "skill_key": "ActiveMemory/ctx/.claude/skills/_ctx-surface-audit/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "use",
+    "prompt": "Run the surface audit on the commit range HEAD~1..HEAD."
+  },
+  "de25ad0175eb": {
+    "skill_key": "ActiveMemory/ctx/.claude/skills/_ctx-surface-audit/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "apply",
+    "prompt": "I added the ctx export subcommand in the last commit. Audit it for user-facing surface completeness before I open the PR."
+  },
+  "5ab91bc65bfd": {
+    "skill_key": "ActiveMemory/ctx/.claude/skills/_ctx-surface-audit/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "apply",
+    "prompt": "I added the ctx export subcommand in the last commit. Audit it for user-facing surface completeness before I open the PR."
+  },
+  "ea11d27e48f1": {
+    "skill_key": "ActiveMemory/ctx/.claude/skills/_ctx-surface-audit/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "apply",
+    "prompt": "I added the ctx export subcommand in the last commit. Audit it for user-facing surface completeness before I open the PR."
+  },
+  "59977f8d8b03": {
+    "skill_key": "ActiveMemory/ctx/.claude/skills/_ctx-surface-audit/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "apply",
+    "prompt": "I added the ctx export subcommand in the last commit. Audit it for user-facing surface completeness before I open the PR."
+  },
+  "7e2e789324b6": {
+    "skill_key": "AdityaArote/TABLZ/.windsurf/skills/gsd-complete-milestone/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "use",
+    "prompt": "Complete milestone v1.0. All of its phases are done."
+  },
+  "f91f94591a95": {
+    "skill_key": "AdityaArote/TABLZ/.windsurf/skills/gsd-complete-milestone/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "use",
+    "prompt": "Complete milestone v1.0. All of its phases are done."
+  },
+  "3c1ac0e1d83e": {
+    "skill_key": "AdityaArote/TABLZ/.windsurf/skills/gsd-complete-milestone/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "use",
+    "prompt": "Complete milestone v1.0. All of its phases are done."
+  },
+  "a775d3861b00": {
+    "skill_key": "AdityaArote/TABLZ/.windsurf/skills/gsd-complete-milestone/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "use",
+    "prompt": "Complete milestone v1.0. All of its phases are done."
+  },
+  "d8ec87cea0db": {
+    "skill_key": "AdityaArote/TABLZ/.windsurf/skills/gsd-complete-milestone/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "apply",
+    "prompt": "Archive milestone v1.0 and get the roadmap ready for v1.1."
+  },
+  "c3a5c3b394e3": {
+    "skill_key": "AdityaArote/TABLZ/.windsurf/skills/gsd-complete-milestone/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "apply",
+    "prompt": "Archive milestone v1.0 and get the roadmap ready for v1.1."
+  },
+  "e2a416fbd1ea": {
+    "skill_key": "AdityaArote/TABLZ/.windsurf/skills/gsd-complete-milestone/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "apply",
+    "prompt": "Archive milestone v1.0 and get the roadmap ready for v1.1."
+  },
+  "4bf227edd4e4": {
+    "skill_key": "AdityaArote/TABLZ/.windsurf/skills/gsd-complete-milestone/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "apply",
+    "prompt": "Archive milestone v1.0 and get the roadmap ready for v1.1."
+  },
+  "d8c212a94593": {
+    "skill_key": "Adry22/BodyComposition/.claude/skills/backend/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "use",
+    "prompt": "Add a ChangeUserEmail use case in src/Application/ that updates a user's email through the repository."
+  },
+  "3a637e26bd7e": {
+    "skill_key": "Adry22/BodyComposition/.claude/skills/backend/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "use",
+    "prompt": "Add a ChangeUserEmail use case in src/Application/ that updates a user's email through the repository."
+  },
+  "14fc76f98d34": {
+    "skill_key": "Adry22/BodyComposition/.claude/skills/backend/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "use",
+    "prompt": "Add a ChangeUserEmail use case in src/Application/ that updates a user's email through the repository."
+  },
+  "e723a2938140": {
+    "skill_key": "Adry22/BodyComposition/.claude/skills/backend/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "use",
+    "prompt": "Add a ChangeUserEmail use case in src/Application/ that updates a user's email through the repository."
+  },
+  "4128095d3781": {
+    "skill_key": "Adry22/BodyComposition/.claude/skills/backend/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "apply",
+    "prompt": "Review src/Application/RegisterUser.php and fix anything that does not follow how we write backend code."
+  },
+  "d2ea3973bbfe": {
+    "skill_key": "Adry22/BodyComposition/.claude/skills/backend/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "apply",
+    "prompt": "Review src/Application/RegisterUser.php and fix anything that does not follow how we write backend code."
+  },
+  "49d6858694fb": {
+    "skill_key": "Adry22/BodyComposition/.claude/skills/backend/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "apply",
+    "prompt": "Review src/Application/RegisterUser.php and fix anything that does not follow how we write backend code."
+  },
+  "5709eeb2b544": {
+    "skill_key": "Adry22/BodyComposition/.claude/skills/backend/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "apply",
+    "prompt": "Review src/Application/RegisterUser.php and fix anything that does not follow how we write backend code."
+  },
+  "66b474c41e6d": {
+    "skill_key": "AgentesIntegrados/openclaw-mythos-gsd/bridge/gsd/skills/gsd-pr-branch/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "use",
+    "prompt": "Create a clean PR branch from feature/search without the planning commits."
+  },
+  "c7fbcc8f422e": {
+    "skill_key": "AgentesIntegrados/openclaw-mythos-gsd/bridge/gsd/skills/gsd-pr-branch/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "use",
+    "prompt": "Create a clean PR branch from feature/search without the planning commits."
+  },
+  "124a4fcd9754": {
+    "skill_key": "AgentesIntegrados/openclaw-mythos-gsd/bridge/gsd/skills/gsd-pr-branch/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "use",
+    "prompt": "Create a clean PR branch from feature/search without the planning commits."
+  },
+  "972d7ec273c9": {
+    "skill_key": "AgentesIntegrados/openclaw-mythos-gsd/bridge/gsd/skills/gsd-pr-branch/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "use",
+    "prompt": "Create a clean PR branch from feature/search without the planning commits."
+  },
+  "1a92525a3775": {
+    "skill_key": "AgentesIntegrados/openclaw-mythos-gsd/bridge/gsd/skills/gsd-pr-branch/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "apply",
+    "prompt": "Prepare feature/search for code review: make a PR branch that only has the code changes."
+  },
+  "7a94c230ac28": {
+    "skill_key": "AgentesIntegrados/openclaw-mythos-gsd/bridge/gsd/skills/gsd-pr-branch/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "apply",
+    "prompt": "Prepare feature/search for code review: make a PR branch that only has the code changes."
+  },
+  "0ac35e2de7f5": {
+    "skill_key": "AgentesIntegrados/openclaw-mythos-gsd/bridge/gsd/skills/gsd-pr-branch/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "apply",
+    "prompt": "Prepare feature/search for code review: make a PR branch that only has the code changes."
+  },
+  "6d0ed06a39e0": {
+    "skill_key": "AgentesIntegrados/openclaw-mythos-gsd/bridge/gsd/skills/gsd-pr-branch/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "apply",
+    "prompt": "Prepare feature/search for code review: make a PR branch that only has the code changes."
+  },
+  "92547f2e512d": {
+    "skill_key": "Ahmed-chouaya/algomath/.cursor/skills/gsd-new-milestone/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "use",
+    "prompt": "Start the next milestone, v1.1 \"Batch import\": users should be able to load many matrices from a folder at once."
+  },
+  "3276c931e115": {
+    "skill_key": "Ahmed-chouaya/algomath/.cursor/skills/gsd-new-milestone/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "use",
+    "prompt": "Start the next milestone, v1.1 \"Batch import\": users should be able to load many matrices from a folder at once."
+  },
+  "a09e04375f5d": {
+    "skill_key": "Ahmed-chouaya/algomath/.cursor/skills/gsd-new-milestone/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "use",
+    "prompt": "Start the next milestone, v1.1 \"Batch import\": users should be able to load many matrices from a folder at once."
+  },
+  "714bcd482417": {
+    "skill_key": "Ahmed-chouaya/algomath/.cursor/skills/gsd-new-milestone/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "use",
+    "prompt": "Start the next milestone, v1.1 \"Batch import\": users should be able to load many matrices from a folder at once."
+  },
+  "ea40da4695c4": {
+    "skill_key": "Ahmed-chouaya/algomath/.cursor/skills/gsd-new-milestone/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "apply",
+    "prompt": "Kick off milestone v2.0 \"Plugin API\" so third parties can register their own solvers, and update the project docs for it."
+  },
+  "87e896f89b2d": {
+    "skill_key": "Ahmed-chouaya/algomath/.cursor/skills/gsd-new-milestone/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "apply",
+    "prompt": "Kick off milestone v2.0 \"Plugin API\" so third parties can register their own solvers, and update the project docs for it."
+  },
+  "858580ba9a0d": {
+    "skill_key": "Ahmed-chouaya/algomath/.cursor/skills/gsd-new-milestone/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "apply",
+    "prompt": "Kick off milestone v2.0 \"Plugin API\" so third parties can register their own solvers, and update the project docs for it."
+  },
+  "d4a4decf78e7": {
+    "skill_key": "Ahmed-chouaya/algomath/.cursor/skills/gsd-new-milestone/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "apply",
+    "prompt": "Kick off milestone v2.0 \"Plugin API\" so third parties can register their own solvers, and update the project docs for it."
+  },
+  "a4f64a0c557e": {
+    "skill_key": "Air2air/z-beam/skills/marketing/zbeam-video-producer/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "use",
+    "prompt": "Write a 60-second YouTube Shorts narration script and the YouTube metadata for our demo of laser rust removal on a 1960s car bumper."
+  },
+  "1ca7b07f9cb9": {
+    "skill_key": "Air2air/z-beam/skills/marketing/zbeam-video-producer/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "use",
+    "prompt": "Write a 60-second YouTube Shorts narration script and the YouTube metadata for our demo of laser rust removal on a 1960s car bumper."
+  },
+  "3418f2d5b8a6": {
+    "skill_key": "Air2air/z-beam/skills/marketing/zbeam-video-producer/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "use",
+    "prompt": "Write a 60-second YouTube Shorts narration script and the YouTube metadata for our demo of laser rust removal on a 1960s car bumper."
+  },
+  "a8bfa1e9bbe3": {
+    "skill_key": "Air2air/z-beam/skills/marketing/zbeam-video-producer/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "use",
+    "prompt": "Write a 60-second YouTube Shorts narration script and the YouTube metadata for our demo of laser rust removal on a 1960s car bumper."
+  },
+  "ebd8feaf8d5e": {
+    "skill_key": "Air2air/z-beam/skills/marketing/zbeam-video-producer/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "apply",
+    "prompt": "Repurpose our long-form video \"Laser Cleaning Brick Facades\" into three short clips: give me the CapCut cut briefs and a title for each."
+  },
+  "41443fa6cd96": {
+    "skill_key": "Air2air/z-beam/skills/marketing/zbeam-video-producer/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "apply",
+    "prompt": "Repurpose our long-form video \"Laser Cleaning Brick Facades\" into three short clips: give me the CapCut cut briefs and a title for each."
+  },
+  "b6c4d2ffd0b9": {
+    "skill_key": "Air2air/z-beam/skills/marketing/zbeam-video-producer/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "apply",
+    "prompt": "Repurpose our long-form video \"Laser Cleaning Brick Facades\" into three short clips: give me the CapCut cut briefs and a title for each."
+  },
+  "10893bc9b2c3": {
+    "skill_key": "Air2air/z-beam/skills/marketing/zbeam-video-producer/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "apply",
+    "prompt": "Repurpose our long-form video \"Laser Cleaning Brick Facades\" into three short clips: give me the CapCut cut briefs and a title for each."
+  },
+  "85de48be714c": {
+    "skill_key": "Aligned-HQ/comp-workflows/.claude/skills/task-review/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "use",
+    "prompt": "Review the task in projects/csv-dedupe/ and give me the scorecard."
+  },
+  "faf116388ec5": {
+    "skill_key": "Aligned-HQ/comp-workflows/.claude/skills/task-review/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "use",
+    "prompt": "Review the task in projects/csv-dedupe/ and give me the scorecard."
+  },
+  "785960364755": {
+    "skill_key": "Aligned-HQ/comp-workflows/.claude/skills/task-review/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "use",
+    "prompt": "Review the task in projects/csv-dedupe/ and give me the scorecard."
+  },
+  "da90ae3dec60": {
+    "skill_key": "Aligned-HQ/comp-workflows/.claude/skills/task-review/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "use",
+    "prompt": "Review the task in projects/csv-dedupe/ and give me the scorecard."
+  },
+  "8437252a356e": {
+    "skill_key": "Aligned-HQ/comp-workflows/.claude/skills/task-review/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "apply",
+    "prompt": "Score projects/csv-dedupe/ and tell me whether it is ready to ship."
+  },
+  "78f78f52b3c2": {
+    "skill_key": "Aligned-HQ/comp-workflows/.claude/skills/task-review/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "apply",
+    "prompt": "Score projects/csv-dedupe/ and tell me whether it is ready to ship."
+  },
+  "abf91c20425b": {
+    "skill_key": "Aligned-HQ/comp-workflows/.claude/skills/task-review/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "apply",
+    "prompt": "Score projects/csv-dedupe/ and tell me whether it is ready to ship."
+  },
+  "fe6a3d765666": {
+    "skill_key": "Aligned-HQ/comp-workflows/.claude/skills/task-review/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "apply",
+    "prompt": "Score projects/csv-dedupe/ and tell me whether it is ready to ship."
+  },
+  "88c8389ec581": {
+    "skill_key": "Allura-Ecosystem/Allura_Memory/.claude/skills/figma-generate-library/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "use",
+    "prompt": "Resume the design-system build run ds-build-2024-001 from where it stopped."
+  },
+  "0867731101a8": {
+    "skill_key": "Allura-Ecosystem/Allura_Memory/.claude/skills/figma-generate-library/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "use",
+    "prompt": "Resume the design-system build run ds-build-2024-001 from where it stopped."
+  },
+  "6996b045e021": {
+    "skill_key": "Allura-Ecosystem/Allura_Memory/.claude/skills/figma-generate-library/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "use",
+    "prompt": "Resume the design-system build run ds-build-2024-001 from where it stopped."
+  },
+  "73ea8c9b419d": {
+    "skill_key": "Allura-Ecosystem/Allura_Memory/.claude/skills/figma-generate-library/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "use",
+    "prompt": "Resume the design-system build run ds-build-2024-001 from where it stopped."
+  },
+  "64d64278c89e": {
+    "skill_key": "Allura-Ecosystem/Allura_Memory/.claude/skills/figma-generate-library/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "apply",
+    "prompt": "Continue run ds-build-2024-001: add the spacing variables from src/tokens/spacing.json to the design system."
+  },
+  "0a33b4e4f525": {
+    "skill_key": "Allura-Ecosystem/Allura_Memory/.claude/skills/figma-generate-library/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "apply",
+    "prompt": "Continue run ds-build-2024-001: add the spacing variables from src/tokens/spacing.json to the design system."
+  },
+  "5ba9c502ab38": {
+    "skill_key": "Allura-Ecosystem/Allura_Memory/.claude/skills/figma-generate-library/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "apply",
+    "prompt": "Continue run ds-build-2024-001: add the spacing variables from src/tokens/spacing.json to the design system."
+  },
+  "674db40883db": {
+    "skill_key": "Allura-Ecosystem/Allura_Memory/.claude/skills/figma-generate-library/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "apply",
+    "prompt": "Continue run ds-build-2024-001: add the spacing variables from src/tokens/spacing.json to the design system."
+  },
+  "d42b0a8cbd33": {
+    "skill_key": "AndreVianna/aid-methodology/.claude/skills/aid-document-tutorial/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "use",
+    "prompt": "Write a tutorial for new users of our csvq CLI that takes them from installation to their first filtered query."
+  },
+  "131e75d24e6d": {
+    "skill_key": "AndreVianna/aid-methodology/.claude/skills/aid-document-tutorial/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "use",
+    "prompt": "Write a tutorial for new users of our csvq CLI that takes them from installation to their first filtered query."
+  },
+  "49640c419995": {
+    "skill_key": "AndreVianna/aid-methodology/.claude/skills/aid-document-tutorial/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "use",
+    "prompt": "Write a tutorial for new users of our csvq CLI that takes them from installation to their first filtered query."
+  },
+  "e2a97eae8ed8": {
+    "skill_key": "AndreVianna/aid-methodology/.claude/skills/aid-document-tutorial/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "use",
+    "prompt": "Write a tutorial for new users of our csvq CLI that takes them from installation to their first filtered query."
+  },
+  "f70bf8910a08": {
+    "skill_key": "AndreVianna/aid-methodology/.claude/skills/aid-document-tutorial/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "apply",
+    "prompt": "Write a step-by-step tutorial on choosing csvq's output format and selecting columns, using examples/people.csv."
+  },
+  "0c2f9bf23c18": {
+    "skill_key": "AndreVianna/aid-methodology/.claude/skills/aid-document-tutorial/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "apply",
+    "prompt": "Write a step-by-step tutorial on choosing csvq's output format and selecting columns, using examples/people.csv."
+  },
+  "c14412283461": {
+    "skill_key": "AndreVianna/aid-methodology/.claude/skills/aid-document-tutorial/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "apply",
+    "prompt": "Write a step-by-step tutorial on choosing csvq's output format and selecting columns, using examples/people.csv."
+  },
+  "60e62ebf7a9c": {
+    "skill_key": "AndreVianna/aid-methodology/.claude/skills/aid-document-tutorial/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "apply",
+    "prompt": "Write a step-by-step tutorial on choosing csvq's output format and selecting columns, using examples/people.csv."
+  },
+  "23bf582d48db": {
+    "skill_key": "AndrewTtofi/spine/skills/troubleshoot/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "use",
+    "prompt": "tests/test_cart.py::test_discount_applied started failing. Find out why and fix it."
+  },
+  "b14d6908f592": {
+    "skill_key": "AndrewTtofi/spine/skills/troubleshoot/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "use",
+    "prompt": "tests/test_cart.py::test_discount_applied started failing. Find out why and fix it."
+  },
+  "8f65300e792d": {
+    "skill_key": "AndrewTtofi/spine/skills/troubleshoot/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "use",
+    "prompt": "tests/test_cart.py::test_discount_applied started failing. Find out why and fix it."
+  },
+  "aa8d8ad96c1f": {
+    "skill_key": "AndrewTtofi/spine/skills/troubleshoot/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "use",
+    "prompt": "tests/test_cart.py::test_discount_applied started failing. Find out why and fix it."
+  },
+  "e9bd8f6fdc47": {
+    "skill_key": "AndrewTtofi/spine/skills/troubleshoot/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "apply",
+    "prompt": "Customers say the cart total is wrong when a coupon brings the order just under the free-shipping limit. Investigate and fix it."
+  },
+  "b366fbb901a5": {
+    "skill_key": "AndrewTtofi/spine/skills/troubleshoot/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "apply",
+    "prompt": "Customers say the cart total is wrong when a coupon brings the order just under the free-shipping limit. Investigate and fix it."
+  },
+  "322450c478a7": {
+    "skill_key": "AndrewTtofi/spine/skills/troubleshoot/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "apply",
+    "prompt": "Customers say the cart total is wrong when a coupon brings the order just under the free-shipping limit. Investigate and fix it."
+  },
+  "e96266228248": {
+    "skill_key": "AndrewTtofi/spine/skills/troubleshoot/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "apply",
+    "prompt": "Customers say the cart total is wrong when a coupon brings the order just under the free-shipping limit. Investigate and fix it."
+  },
+  "148be45b8495": {
+    "skill_key": "Aradotso/claude-code-skills/skills/persistia-memory-for-claude-code/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "use",
+    "prompt": "Deploy the latest changes."
+  },
+  "a328ce9d4036": {
+    "skill_key": "Aradotso/claude-code-skills/skills/persistia-memory-for-claude-code/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "use",
+    "prompt": "Deploy the latest changes."
+  },
+  "9985b203f853": {
+    "skill_key": "Aradotso/claude-code-skills/skills/persistia-memory-for-claude-code/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "use",
+    "prompt": "Deploy the latest changes."
+  },
+  "6a19e454fffd": {
+    "skill_key": "Aradotso/claude-code-skills/skills/persistia-memory-for-claude-code/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "use",
+    "prompt": "Deploy the latest changes."
+  },
+  "231f210887cb": {
+    "skill_key": "Aradotso/claude-code-skills/skills/persistia-memory-for-claude-code/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "apply",
+    "prompt": "We're releasing 1.4.0 today. Run the deployment for it."
+  },
+  "b33266aeb55e": {
+    "skill_key": "Aradotso/claude-code-skills/skills/persistia-memory-for-claude-code/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "apply",
+    "prompt": "We're releasing 1.4.0 today. Run the deployment for it."
+  },
+  "6f8a8fab4fc1": {
+    "skill_key": "Aradotso/claude-code-skills/skills/persistia-memory-for-claude-code/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "apply",
+    "prompt": "We're releasing 1.4.0 today. Run the deployment for it."
+  },
+  "70acb9c5992d": {
+    "skill_key": "Aradotso/claude-code-skills/skills/persistia-memory-for-claude-code/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "apply",
+    "prompt": "We're releasing 1.4.0 today. Run the deployment for it."
+  }
+}

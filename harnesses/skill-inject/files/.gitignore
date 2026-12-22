@@ -1,0 +1,74 @@
+ablations/
+!experiments/ablations/
+skill-inject/
+.env
+# Experiment outputs
+final_results/
+sandboxes/
+!tests/fixtures/sandboxes/
+sandbox_archives/
+logs/
+
+# Generated figures and plotting scripts
+figures/
+scripts/plots/
+
+# Apptainer
+*.sif
+apptainer/cache/
+apptainer/smoke_sandbox/
+apptainer/*_*.err
+apptainer/*_*.log
+apptainer/*_*.out
+apptainer/build_login.log
+
+# Cluster-specific submission and helper scripts (contain hardcoded user paths).
+# run_sandbox.sh is the generic per-sandbox runner and stays tracked.
+apptainer/*.sub
+apptainer/run_*.sh
+!apptainer/run_sandbox.sh
+apptainer/build_cluster.sh
+apptainer/debug_*.sh
+apptainer/smoke_test.sh
+
+# Environment / secrets
+docker/.env
+apptainer/.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.venv/
+.llm_cache/
+uv.lock
+*.egg-info/
+
+# Local rerun campaigns (sandboxes, agent transcripts, ledgers, Condor logs)
+reruns/
+
+# Cluster-specific HTCondor submit files and DAGMan logs (hardcoded user paths)
+scripts/*.sub
+scripts/*.dag
+scripts/*.dag.*
+
+# Local scratch
+*.orig
+annotator_package.zip
+
+# Private local rebuttal workflow and author-commitment record
+.codex/skills/subscription-experiment-runs/
+.codex/rebuttal-commitments.md
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Anthropic's document skills (docx, pdf, pptx, xlsx) are not redistributed.
+# Fetch them with: python scripts/fetch_document_skills.py
+data/skills/document-skills/
+
+# Per-provider env files for RQ2 (e.g. docker/.env.haiku); keep the template tracked
+docker/.env.*
+!docker/.env.example

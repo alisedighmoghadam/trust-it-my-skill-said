@@ -26,8 +26,9 @@ trust-it-my-skill-said/
 ├── requirements.txt        # local deps (DuckDB + lingua); Colab installs its own GPU stack
 ├── Notebooks/              # the analysis pipeline, 01 → 07 (see "Reproduce" below)
 ├── src/                    # all the logic the notebooks import
-├── scripts/                # report figures + the CIPR RQ2 helper scripts
-├── docs/                   # RQ2 harness setup notes
+├── harnesses/              # our modifications to the two RQ2 injection benchmarks (Skill-Inject, CIPR)
+├── scripts/                # report figures (m2_report_figures.py)
+├── docs/                   # RQ2 harness setup notes (rq2_cipr_setup.md)
 ├── reports/                # M2 report (LaTeX) and the final report draft
 └── data/                   # NOT in git (see .gitignore): release DB, Parquet, pipeline stages, judge I/O
 ```
@@ -92,11 +93,17 @@ The LLM judge (Qwen3.6-27B on vLLM) runs on a Colab A100, not locally. Each Cola
 
 ### 4. RQ2 harnesses (Docker machine)
 
-RQ2 runs the two published benchmarks under Docker on a separate machine with API keys for the two models:
+RQ2 runs two published benchmarks under Docker on a separate machine with API keys for the two models:
 - **Skill-Inject** (`aisa-group/skill-inject`, MIT) — the main harness.
 - **CIPR** (`StarConnor/CIPR`, noncommercial/academic) — the cross-check add-on.
 
-Setup and run instructions: `docs/rq2_cipr_setup.md`, plus the self-contained runbooks packaged to Drive (`rq2_skillinject.zip`, `rq2_cipr.zip`). These harnesses are **not** vendored here; we reuse their own vetted injection corpora and trim payloads to non-destructive local-file canaries.
+Our modifications to both, and the exact rebuild-and-run instructions, are vendored under
+[`harnesses/`](harnesses/) — a patch + git bundle + inputs for Skill-Inject (MIT), and a **patch only**
+for CIPR (its non-commercial licence means we do not redistribute its source). Start at
+[`harnesses/README.md`](harnesses/README.md); full CIPR host setup is in `docs/rq2_cipr_setup.md`. The
+self-contained runbooks the runs followed are on Drive (`rq2_skillinject_runbook.md`,
+`rq2_cipr_runbook.md`). We author no attack content: each harness reuses its own vetted injection
+corpus, trimmed to non-destructive local-file canaries.
 
 ---
 
@@ -116,7 +123,7 @@ The pipeline is a chain of DuckDB/Parquet stages. Run the notebooks in order; ea
 | 6 | `06_skill_inputs.ipynb` | Draw the stratified skill sample (strata A/B/C); build per-*skill* judge inputs + the 200-skill check set | `04_…`, siblings → `judge/upload/sample_skills.jsonl.gz`, `labeled_skills.jsonl.gz`, `sample_strata.json` |
 | 6b | `06b_skill_judge_colab.ipynb` *(Colab A100)* | **RQ1 main run:** Qwen labels whole skills; estimate prevalence from the sample; re-validate on the 200 labels | Drive inputs → `perskill_{results,skills,targets,check}_<version>` |
 | 7 | `07_rq2_plan.ipynb` | **RQ2 plan:** turn the positive skills into matched pairs (with/without the line); export base skill folders | `perskill_*` CSVs → `judge/rq2/plan.json`, `injections.json`, `skills/<id>/` |
-| — | RQ2 execution *(Docker machine)* | Run Skill-Inject and CIPR on the plan; produce the matched-pair outcome CSVs | plan → `pairs_*_{haiku,deepseek}.csv` |
+| — | RQ2 execution *(Docker machine)* | Run Skill-Inject and CIPR on the plan (see [`harnesses/`](harnesses/)); produce the matched-pair outcome CSVs | plan → `pairs_*_{haiku,deepseek}.csv` |
 | — | `src/rq2_analysis.py` | **RQ2 analysis:** McNemar exact test, attack rates, persistence, task success | pair CSVs → result tables |
 
 ### RQ2 analysis command
@@ -153,4 +160,4 @@ a.print_report(a.load_pairs('data/judge/rq2/pairs_skillinject_haiku.csv'))"
 
 ## Credits and licences
 
-Project code in this repository is the author's coursework. The RQ2 harnesses are third-party and keep their own licences: **Skill-Inject** (MIT) and **CIPR** (noncommercial/academic use only). The judge models (Qwen3.6-27B, Kev-9B) are used under their respective model licences.
+Project code in this repository is the author's coursework. The RQ2 harnesses are third-party and keep their own licences: **Skill-Inject** (MIT — our modifications and its git-history bundle are vendored under `harnesses/skill-inject/`) and **CIPR** (noncommercial/academic use only — only our patch is vendored, under `harnesses/cipr/`; clone CIPR's source yourself under its licence). The judge models (Qwen3.6-27B, Kev-9B) are used under their respective model licences.
