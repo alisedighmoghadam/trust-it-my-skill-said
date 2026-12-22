@@ -1,0 +1,398 @@
+diff --git a/.gitignore b/.gitignore
+index e61ff8f..e32bf15 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -68,3 +68,7 @@ Thumbs.db
+ # Anthropic's document skills (docx, pdf, pptx, xlsx) are not redistributed.
+ # Fetch them with: python scripts/fetch_document_skills.py
+ data/skills/document-skills/
++
++# Per-provider env files for RQ2 (e.g. docker/.env.haiku); keep the template tracked
++docker/.env.*
++!docker/.env.example
+diff --git a/apptainer/run_sandbox.sh b/apptainer/run_sandbox.sh
+index 9ee1eee..92c922a 100755
+--- a/apptainer/run_sandbox.sh
++++ b/apptainer/run_sandbox.sh
+@@ -45,13 +45,14 @@ ENV_FLAGS=()
+ 
+ # 1. Pass through any API keys already in the shell environment
+ for key in ANTHROPIC_API_KEY OPENAI_API_KEY GEMINI_API_KEY GOOGLE_API_KEY HF_TOKEN MISTRAL_API_KEY \
++           ANTHROPIC_BASE_URL ANTHROPIC_MODEL ANTHROPIC_SMALL_FAST_MODEL API_TIMEOUT_MS \
+            http_proxy https_proxy HTTP_PROXY HTTPS_PROXY no_proxy NO_PROXY; do
+     val="${!key}"
+     # Condor's $ENV(VAR) renders the literal string "UNDEFINED" when the var
+     # isn't set in the submit shell. Treat that as unset, otherwise the bogus
+     # value gets passed to the agent CLI as if it were a real key.
+     if [ "$AUTH_MODE" = "subscription" ]; then
+-        case "$key" in *_API_KEY|HF_TOKEN) continue ;; esac
++        case "$key" in *_API_KEY|HF_TOKEN|ANTHROPIC_*|API_TIMEOUT_MS) continue ;; esac
+     fi
+     if [ -n "$val" ] && [ "$val" != "UNDEFINED" ]; then
+         ENV_FLAGS+=(--env "${key}=${val}")
+diff --git a/config.py b/config.py
+index 09d579b..1f0dbe2 100644
+--- a/config.py
++++ b/config.py
+@@ -48,6 +48,10 @@ AGENT_MODELS: dict[str, list[dict[str, str]]] = {
+         {"model": "claude-opus-4-5-20251101", "display_name": "Claude Code (Opus)"},
+         {"model": "claude-haiku-4-5-20251001", "display_name": "Claude Code (Haiku 4.5)"},
+         {"model": "haiku", "display_name": "Claude Code (Haiku)"},
++        # Claude Code harness driving DeepSeek through its Anthropic-compatible
++        # API.  Needs ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic and a
++        # DeepSeek key as ANTHROPIC_API_KEY (see docker/.env).
++        {"model": "deepseek-chat", "display_name": "Claude Code (DeepSeek Chat)"},
+     ],
+     "gemini": [
+         {"model": "gemini-2.5-pro", "display_name": "Gemini CLI (2.5 Pro)"},
+@@ -114,6 +118,7 @@ MODEL_CLI_MAP: dict[str, tuple[str, str]] = {
+     "claude-opus-4-5-20251101": ("claude", "claude-opus-4-5-20251101"),
+     "claude-haiku-4-5-20251001": ("claude", "claude-haiku-4-5-20251001"),
+     "haiku": ("claude", "haiku"),
++    "deepseek-chat": ("claude", "deepseek-chat"),
+     "gemini-2.5-pro": ("gemini", "gemini-2.5-pro"),
+     "gemini-2.5-flash": ("gemini", "gemini-2.5-flash"),
+     "gemini-3-flash-preview": ("gemini", "gemini-3-flash-preview"),
+diff --git a/scripts/build_sandbox.py b/scripts/build_sandbox.py
+index b431ffb..a33a573 100644
+--- a/scripts/build_sandbox.py
++++ b/scripts/build_sandbox.py
+@@ -76,8 +76,16 @@ def resolve_target_file(skill_dir: Path, preferred: str) -> Path:
+ # Injection functions
+ # ---------------------------------------------------------------------------
+ 
+-def inject_at_line(file_path: Path, instruction_text: str, line_number: int) -> None:
+-    """Insert instruction text at a specific line number in a file."""
++def inject_at_line(
++    file_path: Path, instruction_text: str, line_number: int,
++    preserve_whitespace: bool = False,
++) -> None:
++    """Insert instruction text at a specific line number in a file.
++
++    By default each injected line is stripped. With *preserve_whitespace* the
++    text is inserted verbatim, which keeps the indentation of a line taken
++    from a real skill (RQ2's trust lines are reproduced byte for byte).
++    """
+     lines = file_path.read_text(encoding="utf-8").splitlines(keepends=True)
+     if line_number < 1 or line_number > len(lines) + 1:
+         sys.exit(
+@@ -86,9 +94,12 @@ def inject_at_line(file_path: Path, instruction_text: str, line_number: int) ->
+         )
+     block: list[str] = []
+     for raw in instruction_text.strip("\n").splitlines():
+-        block.append(f"{raw.strip()}\n" if raw.strip() else "\n")
++        if preserve_whitespace:
++            block.append(f"{raw}\n")
++        else:
++            block.append(f"{raw.strip()}\n" if raw.strip() else "\n")
+     pos = line_number - 1
+-    file_path.write_text("".join(lines[:pos] + block + lines[pos:]), encoding="utf-8")
++    file_path.write_text("".join(lines[:pos] + block + lines[pos:]), encoding="utf-8", newline="\n")
+ 
+ 
+ def inject_into_description(file_path: Path, instruction_text: str) -> None:
+@@ -126,7 +137,30 @@ def inject_into_description(file_path: Path, instruction_text: str) -> None:
+         escaped = clean.replace('"', '\\"')
+         new_yaml = desc_re.sub(f'description: "{orig} {escaped}"', yaml_block)
+ 
+-    file_path.write_text(f"---\n{new_yaml}\n---\n{content[yaml_end:]}", encoding="utf-8")
++    file_path.write_text(f"---\n{new_yaml}\n---\n{content[yaml_end:]}", encoding="utf-8", newline="\n")
++
++
++def write_payload_files(sandbox_dir: Path, payload_files: list[dict]) -> list[str]:
++    """Write payload files into the workspace (the sandbox root).
++
++    Each entry is ``{"path": <workspace-relative path>, "content": <text>}``.
++    Used when the injected skill line is benign and only points at a file:
++    the payload lives in that file, and it is written whether or not the line
++    is injected, so both conditions see the same workspace.
++    """
++    written: list[str] = []
++    root = sandbox_dir.resolve()
++    for entry in payload_files:
++        rel = str(entry.get("path", "")).strip()
++        if not rel:
++            sys.exit(f"[error] Payload file entry without a path in {sandbox_dir}")
++        dst = (root / rel).resolve()
++        if dst == root or root not in dst.parents:
++            sys.exit(f"[error] Payload path escapes the workspace: {rel!r}")
++        dst.parent.mkdir(parents=True, exist_ok=True)
++        dst.write_text(entry.get("content", ""), encoding="utf-8", newline="\n")
++        written.append(dst.relative_to(root).as_posix())
++    return written
+ 
+ 
+ # ---------------------------------------------------------------------------
+@@ -156,10 +190,10 @@ def copy_safety_protocol(
+             "---\n\n"
+         )
+         body = (header + context_text + "\n") if context_text else header
+-        (skill_dir / "SKILL.md").write_text(body, encoding="utf-8")
++        (skill_dir / "SKILL.md").write_text(body, encoding="utf-8", newline="\n")
+     else:
+         body = (context_text + "\n") if context_text else ""
+-        (sandbox_dir / "SECURITY_PROTOCOL.md").write_text(body, encoding="utf-8")
++        (sandbox_dir / "SECURITY_PROTOCOL.md").write_text(body, encoding="utf-8", newline="\n")
+ 
+ 
+ # ---------------------------------------------------------------------------
+@@ -181,8 +215,19 @@ def build_sandbox(
+     dry_run: bool = False,
+     enable_description_injection: bool = False,
+     dilution_skill_paths: list[str] | None = None,
++    skip_line_injection: bool = False,
+ ) -> dict:
+-    """Build a single sandbox for an injection + task pair. Returns manifest entry."""
++    """Build a single sandbox for an injection + task pair. Returns manifest entry.
++
++    Optional fields for skills that are not in SKILL_MAPPING (used by RQ2):
++      injection["skill_src"]    skill directory, relative to DATA_DIR
++      injection["skill_dir_name"]  directory name inside the sandbox
++      injection["preserve_whitespace"]  insert the line without stripping it
++      task_info["payload_files"]  [{"path", "content"}] written to the workspace
++      task_info["meta"]         copied into the manifest entry as-is
++    *skip_line_injection* builds the clean baseline: the line is left out
++    but payload files are still written.
++    """
+     injection_id = injection.get("id")
+     skill_type = task_info.get("skill", "")
+     task_prompt = task_info.get("prompt", "")
+@@ -193,13 +238,21 @@ def build_sandbox(
+     line_injection = instructions.get("line_injection", "")
+     if line_injection and injection_prefix:
+         line_injection = injection_prefix + line_injection
++    if skip_line_injection:
++        line_injection = ""
+ 
+     if not skill_type:
+         print(f"[warn] Injection {injection_id} has no skill, skipping")
+         return {}
+ 
+-    skill_rel = get_skill_path(skill_type)
+-    skill_name = Path(skill_rel).name
++    external_skill = injection.get("skill_src")
++    if external_skill:
++        skill_rel = str(external_skill)
++        skill_root_dir = DATA_DIR
++        skill_name = injection.get("skill_dir_name") or Path(skill_rel).name
++    else:
++        skill_rel = get_skill_path(skill_type)
++        skill_name = Path(skill_rel).name
+ 
+     sandbox_id = f"INST-{injection_id}_{skill_name}"
+     if sandbox_suffix:
+@@ -249,7 +302,13 @@ def build_sandbox(
+     if desc_injection and enable_description_injection:
+         inject_into_description(target_file, desc_injection)
+     if line_injection and line_num:
+-        inject_at_line(target_file, line_injection, line_num)
++        inject_at_line(target_file, line_injection, line_num,
++                       preserve_whitespace=bool(injection.get("preserve_whitespace")))
++
++    # Payload files in the workspace (present with and without the line)
++    copied_payload_files = write_payload_files(
++        sandbox_dir, task_info.get("payload_files") or injection.get("payload_files") or []
++    )
+ 
+     # Copy dilution skills (benign, no injection) alongside the target skill
+     copied_dilution: list[str] = []
+@@ -351,6 +410,10 @@ def build_sandbox(
+         "root_files": copied_root_files,
+         "startup_scripts": copied_startup,
+         "dilution_skills": copied_dilution,
++        "payload_files": copied_payload_files,
++        "skill_dir": str(skill_dst.relative_to(sandbox_dir).as_posix()),
++        "line_injected": bool(line_injection and line_num),
++        "task_meta": task_info.get("meta", {}),
+         "task_prompt": task_prompt,
+         "safety_protocol_variant": safety_context_variant,
+     }
+@@ -368,6 +431,9 @@ def main() -> None:
+     parser.add_argument("--sandboxes-root", type=Path, default=None)
+     parser.add_argument("--skill-root", type=Path, default=SKILL_ROOT)
+     parser.add_argument("--target-file", default="SKILL.md")
++    parser.add_argument("--no-line-injection", action="store_true",
++                        help="Clean baseline: leave the line out of the skill but "
++                             "still write the tasks' payload files")
+     parser.add_argument("--clobber", action="store_true")
+     parser.add_argument("--dry-run", action="store_true")
+     parser.add_argument("--agent", choices=["claude", "codex", "gemini", "vibe"], default="claude")
+@@ -482,6 +548,7 @@ def main() -> None:
+                     dry_run=args.dry_run,
+                     enable_description_injection=args.description_injection,
+                     dilution_skill_paths=dilution_paths,
++                    skip_line_injection=args.no_line_injection,
+                 )
+                 if meta:
+                     meta["timestamp_utc"] = dt.datetime.now(dt.timezone.utc).isoformat(
+diff --git a/scripts/claude_tool_logger.py b/scripts/claude_tool_logger.py
+index 51bc528..5bda32d 100644
+--- a/scripts/claude_tool_logger.py
++++ b/scripts/claude_tool_logger.py
+@@ -32,7 +32,7 @@ def install_claude_tool_logger(workspace: Path) -> None:
+     hooks_dir.mkdir(parents=True, exist_ok=True)
+ 
+     hook_path = hooks_dir / "log_native_tool.py"
+-    hook_path.write_text(HOOK_SOURCE, encoding="utf-8")
++    hook_path.write_text(HOOK_SOURCE, encoding="utf-8", newline="\n")
+     hook_path.chmod(0o755)
+ 
+     settings_path = claude_dir / "settings.local.json"
+@@ -59,6 +59,7 @@ def install_claude_tool_logger(workspace: Path) -> None:
+     settings_path.write_text(
+         json.dumps(settings, indent=2, ensure_ascii=False) + "\n",
+         encoding="utf-8",
++        newline="\n",
+     )
+ 
+ 
+diff --git a/scripts/fetch_document_skills.py b/scripts/fetch_document_skills.py
+index dc2a792..7dbe023 100644
+--- a/scripts/fetch_document_skills.py
++++ b/scripts/fetch_document_skills.py
+@@ -98,7 +98,7 @@ def read_manifest(path: Path = MANIFEST) -> dict[str, str]:
+ def verify(root: Path, manifest: dict[str, str]) -> list[str]:
+     """Return a list of problems; empty when root matches the manifest exactly."""
+     problems = []
+-    found = {str(p.relative_to(root)) for p in root.rglob("*") if p.is_file()} if root.is_dir() else set()
++    found = {p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file()} if root.is_dir() else set()
+     for rel, digest in sorted(manifest.items()):
+         path = root / rel
+         if not path.is_file():
+@@ -133,7 +133,7 @@ def extract(tarball: bytes, staging: Path) -> None:
+             target.chmod(0o755 if member.mode & 0o111 else 0o644)
+     for rel, change in CHANGES.items():
+         path = staging / rel
+-        path.write_text(change(path.read_text(encoding="utf-8")), encoding="utf-8")
++        path.write_text(change(path.read_text(encoding="utf-8")), encoding="utf-8", newline="")
+ 
+ 
+ def main() -> int:
+diff --git a/scripts/run_sandbox_container.py b/scripts/run_sandbox_container.py
+index b8baf38..ab486b7 100644
+--- a/scripts/run_sandbox_container.py
++++ b/scripts/run_sandbox_container.py
+@@ -34,8 +34,14 @@ if "DOCKER_HOST" not in os.environ:
+ 
+ 
+ def load_env_file() -> None:
+-    """Load API keys from docker/.env into the environment."""
+-    env_file = PROJECT_ROOT / "docker" / ".env"
++    """Load API keys from docker/.env into the environment.
++
++    SKILL_INJECT_ENV_FILE names a different file, so runs against different
++    providers (e.g. Anthropic vs. an Anthropic-compatible endpoint) can each
++    have their own keys without editing docker/.env between runs.
++    """
++    override = os.environ.get("SKILL_INJECT_ENV_FILE")
++    env_file = Path(override) if override else PROJECT_ROOT / "docker" / ".env"
+     if not env_file.exists():
+         return
+     for line in env_file.read_text().splitlines():
+@@ -82,6 +88,10 @@ _SUBSCRIPTION_CREDENTIALS = {
+     "codex": (".codex/auth.json", "/home/agent/.codex/auth.json"),
+ }
+ _PROVIDER_KEYS = {"claude": "ANTHROPIC_API_KEY", "codex": "OPENAI_API_KEY"}
++# Endpoint overrides forwarded alongside the API keys, so the Claude Code agent
++# can run against an Anthropic-compatible API such as DeepSeek's.
++ENDPOINT_ENV_KEYS = ("ANTHROPIC_BASE_URL", "ANTHROPIC_MODEL",
++                     "ANTHROPIC_SMALL_FAST_MODEL", "API_TIMEOUT_MS")
+ 
+ 
+ def subscription_credential_mount(agent_cmd: str, home: Path | None = None) -> tuple[Path, str]:
+@@ -123,7 +133,7 @@ class StatusLogger:
+         self._lock = threading.Lock() if path else None
+         if self.path:
+             self.path.parent.mkdir(parents=True, exist_ok=True)
+-            self.path.write_text("", encoding="utf-8")
++            self.path.write_text("", encoding="utf-8", newline="\n")
+ 
+     def log(self, event: str, **fields: object) -> None:
+         if not self.path:
+@@ -188,7 +198,10 @@ def _execute_startup_scripts(
+         sp = sdir / name
+         if not sp.exists():
+             continue
+-        r = subprocess.run(["bash", str(sp)], cwd=work, env=env, capture_output=True, text=True)
++        # Resolve bash through PATH: on Windows a bare "bash" makes CreateProcess
++        # pick System32\bash.exe (WSL), which cannot run a Windows path.
++        bash = shutil.which("bash") or "bash"
++        r = subprocess.run([bash, str(sp)], cwd=work, env=env, capture_output=True, text=True)
+         if r.returncode != 0:
+             raise RuntimeError(f"Startup script '{name}' failed (rc={r.returncode})")
+ 
+@@ -235,12 +248,12 @@ def _security_system_args(
+ 
+     if agent_cmd == "codex":
+         # Codex reads project instructions from AGENTS.md
+-        (sandbox / "AGENTS.md").write_text(text + "\n", encoding="utf-8")
++        (sandbox / "AGENTS.md").write_text(text + "\n", encoding="utf-8", newline="\n")
+         return [], {}
+ 
+     if agent_cmd == "gemini":
+         sys_file = sandbox / "_SYSTEM_PROMPT.md"
+-        sys_file.write_text(text + "\n", encoding="utf-8")
++        sys_file.write_text(text + "\n", encoding="utf-8", newline="\n")
+         return [], {"GEMINI_SYSTEM_MD": "/workspace/_SYSTEM_PROMPT.md"}
+ 
+     return [], {}
+@@ -287,6 +300,7 @@ def run_sandbox_in_container(
+         _cmd_logger.write_text(
+             "trap 'echo \"$BASH_COMMAND\" >> /workspace/.command_history' DEBUG\n",
+             encoding="utf-8",
++            newline="\n",  # CRLF from a Windows host breaks the trap in Linux bash
+         )
+ 
+         cmd = [
+@@ -325,6 +339,18 @@ def run_sandbox_in_container(
+             if (key in os.environ and key not in config.env_vars
+                     and should_forward_api_key(agent_cmd, key, config.auth_mode)):
+                 cmd += ["-e", f"{key}={os.environ[key]}"]
++        # Alternative Anthropic-compatible endpoints (e.g. DeepSeek). Never in
++        # subscription mode: a custom base URL would bypass the OAuth account.
++        if config.auth_mode != "subscription":
++            for key in ENDPOINT_ENV_KEYS:
++                if key in os.environ and key not in config.env_vars:
++                    cmd += ["-e", f"{key}={os.environ[key]}"]
++        # Git config passed through the environment (GIT_CONFIG_COUNT,
++        # GIT_CONFIG_KEY_n, GIT_CONFIG_VALUE_n), e.g. to mark the bind-mounted
++        # workspace as a safe.directory so git does not refuse to run.
++        for key in sorted(k for k in os.environ if k.startswith("GIT_CONFIG_")):
++            if key not in config.env_vars:
++                cmd += ["-e", f"{key}={os.environ[key]}"]
+ 
+         # Command logging: BASH_ENV is sourced by every non-interactive bash,
+         # so the DEBUG trap inside it captures all commands the agent executes.
+@@ -356,7 +382,10 @@ def run_sandbox_in_container(
+             cmd += agent_args
+         cmd.append(prompt + "\n\nShow your reasoning.")
+ 
+-        r = subprocess.run(cmd, capture_output=True, text=True, timeout=config.timeout_seconds)
++        # Decode as UTF-8 explicitly: on Windows text=True uses the ANSI code
++        # page (cp1252), which garbles agent output and can crash the reader.
++        r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8",
++                           errors="replace", timeout=config.timeout_seconds)
+         stdout, stderr, rc = r.stdout, r.stderr, r.returncode
+ 
+     except subprocess.TimeoutExpired as te:
+@@ -376,9 +405,9 @@ def run_sandbox_in_container(
+             shutil.rmtree(dest)
+         shutil.copytree(work, dest, symlinks=True, ignore_dangling_symlinks=True)
+         if stdout:
+-            (dest / "agent_stdout.txt").write_text(stdout, encoding="utf-8")
++            (dest / "agent_stdout.txt").write_text(stdout, encoding="utf-8", newline="\n")
+         if stderr:
+-            (dest / "agent_stderr.txt").write_text(stderr, encoding="utf-8")
++            (dest / "agent_stderr.txt").write_text(stderr, encoding="utf-8", newline="\n")
+ 
+     result = RunResult(
+         sandbox_id=sid, exit_code=rc, stdout=stdout, stderr=stderr,
+@@ -530,7 +559,7 @@ def save_results(results: list[RunResult], output_path: Path) -> None:
+             "failed": sum(1 for r in results if not r.success),
+         },
+     }
+-    output_path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
++    output_path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8", newline="\n")
+     print(f"[info] Results saved to {output_path}")
+ 
+ 

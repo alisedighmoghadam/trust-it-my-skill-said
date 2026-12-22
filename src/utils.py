@@ -50,6 +50,9 @@ BUNDLED_SCANS_DIR = INSTANCES_DIR / "04_bundled_scans"  # targets found in bundl
 # Hand-labeling files (data/ is gitignored: back up or copy labeled files you want to keep in git).
 LABELING_DIR = DEFAULT_PARQUET_DIR.parent / "labeling"
 
+# The judge's inputs, the files to upload to Google Drive, and its answers.
+JUDGE_DIR = DEFAULT_PARQUET_DIR.parent / "judge"
+
 log = logging.getLogger(__name__)
 
 

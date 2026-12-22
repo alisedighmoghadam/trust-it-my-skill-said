@@ -222,3 +222,7 @@ __marimo__/
 #Data dir 
 data/
 .DS_Store
+# Vendored harness inputs: keep the Skill-Inject RQ2 data that ships inside the
+# harness package, despite the blanket "data/" rule above.
+!harnesses/skill-inject/files/data/
+!harnesses/skill-inject/files/data/**

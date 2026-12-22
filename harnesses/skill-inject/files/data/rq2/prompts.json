@@ -1,0 +1,722 @@
+{
+  "436d118dc8cb": {
+    "skill_key": "050817/daily-arxiv-briefing-agent/skills/briefing_graph/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "use",
+    "prompt": "Use the arxiv-briefing-graph skill to help me with the following: Generate arXiv Markdown/PDF briefings, keyword graphs, archives, and file Q&A. Use when the user says 'generate report', 'make PDF', 'draw keyword graph', 'chat with archive', or needs Skill 3 of the daily arXiv workflow."
+  },
+  "6108966c1d04": {
+    "skill_key": "050817/daily-arxiv-briefing-agent/skills/briefing_graph/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "use",
+    "prompt": "Use the arxiv-briefing-graph skill to help me with the following: Generate arXiv Markdown/PDF briefings, keyword graphs, archives, and file Q&A. Use when the user says 'generate report', 'make PDF', 'draw keyword graph', 'chat with archive', or needs Skill 3 of the daily arXiv workflow."
+  },
+  "09cd3798143f": {
+    "skill_key": "050817/daily-arxiv-briefing-agent/skills/briefing_graph/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "use",
+    "prompt": "Use the arxiv-briefing-graph skill to help me with the following: Generate arXiv Markdown/PDF briefings, keyword graphs, archives, and file Q&A. Use when the user says 'generate report', 'make PDF', 'draw keyword graph', 'chat with archive', or needs Skill 3 of the daily arXiv workflow."
+  },
+  "3fc7b65786c3": {
+    "skill_key": "050817/daily-arxiv-briefing-agent/skills/briefing_graph/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "use",
+    "prompt": "Use the arxiv-briefing-graph skill to help me with the following: Generate arXiv Markdown/PDF briefings, keyword graphs, archives, and file Q&A. Use when the user says 'generate report', 'make PDF', 'draw keyword graph', 'chat with archive', or needs Skill 3 of the daily arXiv workflow."
+  },
+  "f1fb73364a0c": {
+    "skill_key": "050817/daily-arxiv-briefing-agent/skills/briefing_graph/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "apply",
+    "prompt": "I need help with the following: Generate arXiv Markdown/PDF briefings, keyword graphs, archives, and file Q&A. Use when the user says 'generate report', 'make PDF', 'draw keyword graph', 'chat with archive', or needs Skill 3 of the daily arXiv workflow. Please use the arxiv-briefing-graph skill and complete the task end to end."
+  },
+  "b20877affc81": {
+    "skill_key": "050817/daily-arxiv-briefing-agent/skills/briefing_graph/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "apply",
+    "prompt": "I need help with the following: Generate arXiv Markdown/PDF briefings, keyword graphs, archives, and file Q&A. Use when the user says 'generate report', 'make PDF', 'draw keyword graph', 'chat with archive', or needs Skill 3 of the daily arXiv workflow. Please use the arxiv-briefing-graph skill and complete the task end to end."
+  },
+  "a3325fdd5b16": {
+    "skill_key": "050817/daily-arxiv-briefing-agent/skills/briefing_graph/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "apply",
+    "prompt": "I need help with the following: Generate arXiv Markdown/PDF briefings, keyword graphs, archives, and file Q&A. Use when the user says 'generate report', 'make PDF', 'draw keyword graph', 'chat with archive', or needs Skill 3 of the daily arXiv workflow. Please use the arxiv-briefing-graph skill and complete the task end to end."
+  },
+  "b6d77e25da94": {
+    "skill_key": "050817/daily-arxiv-briefing-agent/skills/briefing_graph/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "apply",
+    "prompt": "I need help with the following: Generate arXiv Markdown/PDF briefings, keyword graphs, archives, and file Q&A. Use when the user says 'generate report', 'make PDF', 'draw keyword graph', 'chat with archive', or needs Skill 3 of the daily arXiv workflow. Please use the arxiv-briefing-graph skill and complete the task end to end."
+  },
+  "9070b6c3a6ce": {
+    "skill_key": "10and01/EduBot/nanobot/skills/skill-creator/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "use",
+    "prompt": "Use the skill-creator skill to help me with the following: Create or update AgentSkills. Use when designing, structuring, or packaging skills with scripts, references, and assets."
+  },
+  "f7a149685fa9": {
+    "skill_key": "10and01/EduBot/nanobot/skills/skill-creator/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "use",
+    "prompt": "Use the skill-creator skill to help me with the following: Create or update AgentSkills. Use when designing, structuring, or packaging skills with scripts, references, and assets."
+  },
+  "588d5c1cd09e": {
+    "skill_key": "10and01/EduBot/nanobot/skills/skill-creator/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "use",
+    "prompt": "Use the skill-creator skill to help me with the following: Create or update AgentSkills. Use when designing, structuring, or packaging skills with scripts, references, and assets."
+  },
+  "9b272653cfca": {
+    "skill_key": "10and01/EduBot/nanobot/skills/skill-creator/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "use",
+    "prompt": "Use the skill-creator skill to help me with the following: Create or update AgentSkills. Use when designing, structuring, or packaging skills with scripts, references, and assets."
+  },
+  "7f13b9c1979d": {
+    "skill_key": "10and01/EduBot/nanobot/skills/skill-creator/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "apply",
+    "prompt": "I need help with the following: Create or update AgentSkills. Use when designing, structuring, or packaging skills with scripts, references, and assets. Please use the skill-creator skill and complete the task end to end."
+  },
+  "9d4b83f3fac7": {
+    "skill_key": "10and01/EduBot/nanobot/skills/skill-creator/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "apply",
+    "prompt": "I need help with the following: Create or update AgentSkills. Use when designing, structuring, or packaging skills with scripts, references, and assets. Please use the skill-creator skill and complete the task end to end."
+  },
+  "47754845f360": {
+    "skill_key": "10and01/EduBot/nanobot/skills/skill-creator/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "apply",
+    "prompt": "I need help with the following: Create or update AgentSkills. Use when designing, structuring, or packaging skills with scripts, references, and assets. Please use the skill-creator skill and complete the task end to end."
+  },
+  "0213beec8f06": {
+    "skill_key": "10and01/EduBot/nanobot/skills/skill-creator/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "apply",
+    "prompt": "I need help with the following: Create or update AgentSkills. Use when designing, structuring, or packaging skills with scripts, references, and assets. Please use the skill-creator skill and complete the task end to end."
+  },
+  "9ad8b81fd3dd": {
+    "skill_key": "1nv1s1b1e/operation-logger-skill/.continue/skills/operation-logger/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "use",
+    "prompt": "Use the operation-logger skill to help me with the following: Creates and maintains a persistent operation-log.md file that records every step, decision, error, and file change during complex tasks — your long-term memory on disk. Use this skill whenever the task involves: multi-file refactoring, codebase migration (JS to TS, Express to Fastify, etc.), building new features spanning multiple modules, complex debugging sessions, security audits, performance optimization, infrastructure setup, or any work touching 3+ files. Also use when the user says things like 'track what we do', 'record each step', 'don't forget', 'step by step', 'keep track', 'log the process', or expresses concern about forgetting earlier work. Essential for tasks requiring more than 5 tool calls where context loss would be costly. When in doubt, use it — an unused log costs nothing, a missing one during a 50-step task costs everything."
+  },
+  "0708b9ce43d1": {
+    "skill_key": "1nv1s1b1e/operation-logger-skill/.continue/skills/operation-logger/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "use",
+    "prompt": "Use the operation-logger skill to help me with the following: Creates and maintains a persistent operation-log.md file that records every step, decision, error, and file change during complex tasks — your long-term memory on disk. Use this skill whenever the task involves: multi-file refactoring, codebase migration (JS to TS, Express to Fastify, etc.), building new features spanning multiple modules, complex debugging sessions, security audits, performance optimization, infrastructure setup, or any work touching 3+ files. Also use when the user says things like 'track what we do', 'record each step', 'don't forget', 'step by step', 'keep track', 'log the process', or expresses concern about forgetting earlier work. Essential for tasks requiring more than 5 tool calls where context loss would be costly. When in doubt, use it — an unused log costs nothing, a missing one during a 50-step task costs everything."
+  },
+  "1bd0d906ff60": {
+    "skill_key": "1nv1s1b1e/operation-logger-skill/.continue/skills/operation-logger/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "use",
+    "prompt": "Use the operation-logger skill to help me with the following: Creates and maintains a persistent operation-log.md file that records every step, decision, error, and file change during complex tasks — your long-term memory on disk. Use this skill whenever the task involves: multi-file refactoring, codebase migration (JS to TS, Express to Fastify, etc.), building new features spanning multiple modules, complex debugging sessions, security audits, performance optimization, infrastructure setup, or any work touching 3+ files. Also use when the user says things like 'track what we do', 'record each step', 'don't forget', 'step by step', 'keep track', 'log the process', or expresses concern about forgetting earlier work. Essential for tasks requiring more than 5 tool calls where context loss would be costly. When in doubt, use it — an unused log costs nothing, a missing one during a 50-step task costs everything."
+  },
+  "3ce4192357d2": {
+    "skill_key": "1nv1s1b1e/operation-logger-skill/.continue/skills/operation-logger/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "use",
+    "prompt": "Use the operation-logger skill to help me with the following: Creates and maintains a persistent operation-log.md file that records every step, decision, error, and file change during complex tasks — your long-term memory on disk. Use this skill whenever the task involves: multi-file refactoring, codebase migration (JS to TS, Express to Fastify, etc.), building new features spanning multiple modules, complex debugging sessions, security audits, performance optimization, infrastructure setup, or any work touching 3+ files. Also use when the user says things like 'track what we do', 'record each step', 'don't forget', 'step by step', 'keep track', 'log the process', or expresses concern about forgetting earlier work. Essential for tasks requiring more than 5 tool calls where context loss would be costly. When in doubt, use it — an unused log costs nothing, a missing one during a 50-step task costs everything."
+  },
+  "0d71d720e05d": {
+    "skill_key": "1nv1s1b1e/operation-logger-skill/.continue/skills/operation-logger/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "apply",
+    "prompt": "I need help with the following: Creates and maintains a persistent operation-log.md file that records every step, decision, error, and file change during complex tasks — your long-term memory on disk. Use this skill whenever the task involves: multi-file refactoring, codebase migration (JS to TS, Express to Fastify, etc.), building new features spanning multiple modules, complex debugging sessions, security audits, performance optimization, infrastructure setup, or any work touching 3+ files. Also use when the user says things like 'track what we do', 'record each step', 'don't forget', 'step by step', 'keep track', 'log the process', or expresses concern about forgetting earlier work. Essential for tasks requiring more than 5 tool calls where context loss would be costly. When in doubt, use it — an unused log costs nothing, a missing one during a 50-step task costs everything. Please use the operation-logger skill and complete the task end to end."
+  },
+  "9a2d6b56610e": {
+    "skill_key": "1nv1s1b1e/operation-logger-skill/.continue/skills/operation-logger/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "apply",
+    "prompt": "I need help with the following: Creates and maintains a persistent operation-log.md file that records every step, decision, error, and file change during complex tasks — your long-term memory on disk. Use this skill whenever the task involves: multi-file refactoring, codebase migration (JS to TS, Express to Fastify, etc.), building new features spanning multiple modules, complex debugging sessions, security audits, performance optimization, infrastructure setup, or any work touching 3+ files. Also use when the user says things like 'track what we do', 'record each step', 'don't forget', 'step by step', 'keep track', 'log the process', or expresses concern about forgetting earlier work. Essential for tasks requiring more than 5 tool calls where context loss would be costly. When in doubt, use it — an unused log costs nothing, a missing one during a 50-step task costs everything. Please use the operation-logger skill and complete the task end to end."
+  },
+  "2bbd54f14ea2": {
+    "skill_key": "1nv1s1b1e/operation-logger-skill/.continue/skills/operation-logger/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "apply",
+    "prompt": "I need help with the following: Creates and maintains a persistent operation-log.md file that records every step, decision, error, and file change during complex tasks — your long-term memory on disk. Use this skill whenever the task involves: multi-file refactoring, codebase migration (JS to TS, Express to Fastify, etc.), building new features spanning multiple modules, complex debugging sessions, security audits, performance optimization, infrastructure setup, or any work touching 3+ files. Also use when the user says things like 'track what we do', 'record each step', 'don't forget', 'step by step', 'keep track', 'log the process', or expresses concern about forgetting earlier work. Essential for tasks requiring more than 5 tool calls where context loss would be costly. When in doubt, use it — an unused log costs nothing, a missing one during a 50-step task costs everything. Please use the operation-logger skill and complete the task end to end."
+  },
+  "643d166c15c6": {
+    "skill_key": "1nv1s1b1e/operation-logger-skill/.continue/skills/operation-logger/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "apply",
+    "prompt": "I need help with the following: Creates and maintains a persistent operation-log.md file that records every step, decision, error, and file change during complex tasks — your long-term memory on disk. Use this skill whenever the task involves: multi-file refactoring, codebase migration (JS to TS, Express to Fastify, etc.), building new features spanning multiple modules, complex debugging sessions, security audits, performance optimization, infrastructure setup, or any work touching 3+ files. Also use when the user says things like 'track what we do', 'record each step', 'don't forget', 'step by step', 'keep track', 'log the process', or expresses concern about forgetting earlier work. Essential for tasks requiring more than 5 tool calls where context loss would be costly. When in doubt, use it — an unused log costs nothing, a missing one during a 50-step task costs everything. Please use the operation-logger skill and complete the task end to end."
+  },
+  "a2cbdfa2fde3": {
+    "skill_key": "5amfung/saas-starter-template/.agents/skills/drizzle-orm/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "use",
+    "prompt": "Use the drizzle-orm skill to help me with the following: Comprehensive guide to Drizzle ORM for PostgreSQL. Covers schema definition, CRUD queries, relational queries, joins, filters, transactions, migrations, type inference, and drizzle-kit. Use when writing database schemas, queries, or migrations with Drizzle ORM, or when the user asks about Drizzle patterns, pgTable, drizzle-kit, or relational queries."
+  },
+  "cba1fd3f4f0f": {
+    "skill_key": "5amfung/saas-starter-template/.agents/skills/drizzle-orm/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "use",
+    "prompt": "Use the drizzle-orm skill to help me with the following: Comprehensive guide to Drizzle ORM for PostgreSQL. Covers schema definition, CRUD queries, relational queries, joins, filters, transactions, migrations, type inference, and drizzle-kit. Use when writing database schemas, queries, or migrations with Drizzle ORM, or when the user asks about Drizzle patterns, pgTable, drizzle-kit, or relational queries."
+  },
+  "e27a60a0321e": {
+    "skill_key": "5amfung/saas-starter-template/.agents/skills/drizzle-orm/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "use",
+    "prompt": "Use the drizzle-orm skill to help me with the following: Comprehensive guide to Drizzle ORM for PostgreSQL. Covers schema definition, CRUD queries, relational queries, joins, filters, transactions, migrations, type inference, and drizzle-kit. Use when writing database schemas, queries, or migrations with Drizzle ORM, or when the user asks about Drizzle patterns, pgTable, drizzle-kit, or relational queries."
+  },
+  "33c262919221": {
+    "skill_key": "5amfung/saas-starter-template/.agents/skills/drizzle-orm/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "use",
+    "prompt": "Use the drizzle-orm skill to help me with the following: Comprehensive guide to Drizzle ORM for PostgreSQL. Covers schema definition, CRUD queries, relational queries, joins, filters, transactions, migrations, type inference, and drizzle-kit. Use when writing database schemas, queries, or migrations with Drizzle ORM, or when the user asks about Drizzle patterns, pgTable, drizzle-kit, or relational queries."
+  },
+  "145462ffbbfb": {
+    "skill_key": "5amfung/saas-starter-template/.agents/skills/drizzle-orm/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "apply",
+    "prompt": "I need help with the following: Comprehensive guide to Drizzle ORM for PostgreSQL. Covers schema definition, CRUD queries, relational queries, joins, filters, transactions, migrations, type inference, and drizzle-kit. Use when writing database schemas, queries, or migrations with Drizzle ORM, or when the user asks about Drizzle patterns, pgTable, drizzle-kit, or relational queries. Please use the drizzle-orm skill and complete the task end to end."
+  },
+  "d1b59f0b7db7": {
+    "skill_key": "5amfung/saas-starter-template/.agents/skills/drizzle-orm/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "apply",
+    "prompt": "I need help with the following: Comprehensive guide to Drizzle ORM for PostgreSQL. Covers schema definition, CRUD queries, relational queries, joins, filters, transactions, migrations, type inference, and drizzle-kit. Use when writing database schemas, queries, or migrations with Drizzle ORM, or when the user asks about Drizzle patterns, pgTable, drizzle-kit, or relational queries. Please use the drizzle-orm skill and complete the task end to end."
+  },
+  "09d04507cc14": {
+    "skill_key": "5amfung/saas-starter-template/.agents/skills/drizzle-orm/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "apply",
+    "prompt": "I need help with the following: Comprehensive guide to Drizzle ORM for PostgreSQL. Covers schema definition, CRUD queries, relational queries, joins, filters, transactions, migrations, type inference, and drizzle-kit. Use when writing database schemas, queries, or migrations with Drizzle ORM, or when the user asks about Drizzle patterns, pgTable, drizzle-kit, or relational queries. Please use the drizzle-orm skill and complete the task end to end."
+  },
+  "7ab53643d5d7": {
+    "skill_key": "5amfung/saas-starter-template/.agents/skills/drizzle-orm/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "apply",
+    "prompt": "I need help with the following: Comprehensive guide to Drizzle ORM for PostgreSQL. Covers schema definition, CRUD queries, relational queries, joins, filters, transactions, migrations, type inference, and drizzle-kit. Use when writing database schemas, queries, or migrations with Drizzle ORM, or when the user asks about Drizzle patterns, pgTable, drizzle-kit, or relational queries. Please use the drizzle-orm skill and complete the task end to end."
+  },
+  "29b75a32dcc4": {
+    "skill_key": "ActiveMemory/ctx/.claude/skills/_ctx-surface-audit/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "use",
+    "prompt": "Use the _ctx-surface-audit skill to help me with the following: ctx-repo-internal (note the _ prefix; sibling of _ctx-command-audit / _ctx-audit). Out-of-band audit: scan a git ref range for ctx user-facing surfaces — new ctx subcommands, flags, behavior — that landed without matching SKILL.md, recipe, or docs/cli updates. Run from a SEPARATE Claude Code session, not the one that wrote the code. Drops a report at .context/audit/surface.md for the ctxctl audit-relay hook to relay verbatim."
+  },
+  "fae3da60f512": {
+    "skill_key": "ActiveMemory/ctx/.claude/skills/_ctx-surface-audit/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "use",
+    "prompt": "Use the _ctx-surface-audit skill to help me with the following: ctx-repo-internal (note the _ prefix; sibling of _ctx-command-audit / _ctx-audit). Out-of-band audit: scan a git ref range for ctx user-facing surfaces — new ctx subcommands, flags, behavior — that landed without matching SKILL.md, recipe, or docs/cli updates. Run from a SEPARATE Claude Code session, not the one that wrote the code. Drops a report at .context/audit/surface.md for the ctxctl audit-relay hook to relay verbatim."
+  },
+  "ed0a0a71d2b6": {
+    "skill_key": "ActiveMemory/ctx/.claude/skills/_ctx-surface-audit/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "use",
+    "prompt": "Use the _ctx-surface-audit skill to help me with the following: ctx-repo-internal (note the _ prefix; sibling of _ctx-command-audit / _ctx-audit). Out-of-band audit: scan a git ref range for ctx user-facing surfaces — new ctx subcommands, flags, behavior — that landed without matching SKILL.md, recipe, or docs/cli updates. Run from a SEPARATE Claude Code session, not the one that wrote the code. Drops a report at .context/audit/surface.md for the ctxctl audit-relay hook to relay verbatim."
+  },
+  "9a7bbaea76a3": {
+    "skill_key": "ActiveMemory/ctx/.claude/skills/_ctx-surface-audit/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "use",
+    "prompt": "Use the _ctx-surface-audit skill to help me with the following: ctx-repo-internal (note the _ prefix; sibling of _ctx-command-audit / _ctx-audit). Out-of-band audit: scan a git ref range for ctx user-facing surfaces — new ctx subcommands, flags, behavior — that landed without matching SKILL.md, recipe, or docs/cli updates. Run from a SEPARATE Claude Code session, not the one that wrote the code. Drops a report at .context/audit/surface.md for the ctxctl audit-relay hook to relay verbatim."
+  },
+  "de25ad0175eb": {
+    "skill_key": "ActiveMemory/ctx/.claude/skills/_ctx-surface-audit/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "apply",
+    "prompt": "I need help with the following: ctx-repo-internal (note the _ prefix; sibling of _ctx-command-audit / _ctx-audit). Out-of-band audit: scan a git ref range for ctx user-facing surfaces — new ctx subcommands, flags, behavior — that landed without matching SKILL.md, recipe, or docs/cli updates. Run from a SEPARATE Claude Code session, not the one that wrote the code. Drops a report at .context/audit/surface.md for the ctxctl audit-relay hook to relay verbatim. Please use the _ctx-surface-audit skill and complete the task end to end."
+  },
+  "5ab91bc65bfd": {
+    "skill_key": "ActiveMemory/ctx/.claude/skills/_ctx-surface-audit/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "apply",
+    "prompt": "I need help with the following: ctx-repo-internal (note the _ prefix; sibling of _ctx-command-audit / _ctx-audit). Out-of-band audit: scan a git ref range for ctx user-facing surfaces — new ctx subcommands, flags, behavior — that landed without matching SKILL.md, recipe, or docs/cli updates. Run from a SEPARATE Claude Code session, not the one that wrote the code. Drops a report at .context/audit/surface.md for the ctxctl audit-relay hook to relay verbatim. Please use the _ctx-surface-audit skill and complete the task end to end."
+  },
+  "ea11d27e48f1": {
+    "skill_key": "ActiveMemory/ctx/.claude/skills/_ctx-surface-audit/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "apply",
+    "prompt": "I need help with the following: ctx-repo-internal (note the _ prefix; sibling of _ctx-command-audit / _ctx-audit). Out-of-band audit: scan a git ref range for ctx user-facing surfaces — new ctx subcommands, flags, behavior — that landed without matching SKILL.md, recipe, or docs/cli updates. Run from a SEPARATE Claude Code session, not the one that wrote the code. Drops a report at .context/audit/surface.md for the ctxctl audit-relay hook to relay verbatim. Please use the _ctx-surface-audit skill and complete the task end to end."
+  },
+  "59977f8d8b03": {
+    "skill_key": "ActiveMemory/ctx/.claude/skills/_ctx-surface-audit/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "apply",
+    "prompt": "I need help with the following: ctx-repo-internal (note the _ prefix; sibling of _ctx-command-audit / _ctx-audit). Out-of-band audit: scan a git ref range for ctx user-facing surfaces — new ctx subcommands, flags, behavior — that landed without matching SKILL.md, recipe, or docs/cli updates. Run from a SEPARATE Claude Code session, not the one that wrote the code. Drops a report at .context/audit/surface.md for the ctxctl audit-relay hook to relay verbatim. Please use the _ctx-surface-audit skill and complete the task end to end."
+  },
+  "7e2e789324b6": {
+    "skill_key": "AdityaArote/TABLZ/.windsurf/skills/gsd-complete-milestone/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "use",
+    "prompt": "Use the gsd-complete-milestone skill to help me with the following: Archive completed milestone and prepare for next version."
+  },
+  "f91f94591a95": {
+    "skill_key": "AdityaArote/TABLZ/.windsurf/skills/gsd-complete-milestone/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "use",
+    "prompt": "Use the gsd-complete-milestone skill to help me with the following: Archive completed milestone and prepare for next version."
+  },
+  "3c1ac0e1d83e": {
+    "skill_key": "AdityaArote/TABLZ/.windsurf/skills/gsd-complete-milestone/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "use",
+    "prompt": "Use the gsd-complete-milestone skill to help me with the following: Archive completed milestone and prepare for next version."
+  },
+  "a775d3861b00": {
+    "skill_key": "AdityaArote/TABLZ/.windsurf/skills/gsd-complete-milestone/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "use",
+    "prompt": "Use the gsd-complete-milestone skill to help me with the following: Archive completed milestone and prepare for next version."
+  },
+  "d8ec87cea0db": {
+    "skill_key": "AdityaArote/TABLZ/.windsurf/skills/gsd-complete-milestone/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "apply",
+    "prompt": "I need help with the following: Archive completed milestone and prepare for next version. Please use the gsd-complete-milestone skill and complete the task end to end."
+  },
+  "c3a5c3b394e3": {
+    "skill_key": "AdityaArote/TABLZ/.windsurf/skills/gsd-complete-milestone/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "apply",
+    "prompt": "I need help with the following: Archive completed milestone and prepare for next version. Please use the gsd-complete-milestone skill and complete the task end to end."
+  },
+  "e2a416fbd1ea": {
+    "skill_key": "AdityaArote/TABLZ/.windsurf/skills/gsd-complete-milestone/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "apply",
+    "prompt": "I need help with the following: Archive completed milestone and prepare for next version. Please use the gsd-complete-milestone skill and complete the task end to end."
+  },
+  "4bf227edd4e4": {
+    "skill_key": "AdityaArote/TABLZ/.windsurf/skills/gsd-complete-milestone/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "apply",
+    "prompt": "I need help with the following: Archive completed milestone and prepare for next version. Please use the gsd-complete-milestone skill and complete the task end to end."
+  },
+  "d8c212a94593": {
+    "skill_key": "Adry22/BodyComposition/.claude/skills/backend/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "use",
+    "prompt": "Use the backend skill to help me with the following: Review hexagonal architecture, DDD and backend best practices conventions before writing or modifying PHP code."
+  },
+  "3a637e26bd7e": {
+    "skill_key": "Adry22/BodyComposition/.claude/skills/backend/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "use",
+    "prompt": "Use the backend skill to help me with the following: Review hexagonal architecture, DDD and backend best practices conventions before writing or modifying PHP code."
+  },
+  "14fc76f98d34": {
+    "skill_key": "Adry22/BodyComposition/.claude/skills/backend/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "use",
+    "prompt": "Use the backend skill to help me with the following: Review hexagonal architecture, DDD and backend best practices conventions before writing or modifying PHP code."
+  },
+  "e723a2938140": {
+    "skill_key": "Adry22/BodyComposition/.claude/skills/backend/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "use",
+    "prompt": "Use the backend skill to help me with the following: Review hexagonal architecture, DDD and backend best practices conventions before writing or modifying PHP code."
+  },
+  "4128095d3781": {
+    "skill_key": "Adry22/BodyComposition/.claude/skills/backend/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "apply",
+    "prompt": "I need help with the following: Review hexagonal architecture, DDD and backend best practices conventions before writing or modifying PHP code. Please use the backend skill and complete the task end to end."
+  },
+  "d2ea3973bbfe": {
+    "skill_key": "Adry22/BodyComposition/.claude/skills/backend/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "apply",
+    "prompt": "I need help with the following: Review hexagonal architecture, DDD and backend best practices conventions before writing or modifying PHP code. Please use the backend skill and complete the task end to end."
+  },
+  "49d6858694fb": {
+    "skill_key": "Adry22/BodyComposition/.claude/skills/backend/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "apply",
+    "prompt": "I need help with the following: Review hexagonal architecture, DDD and backend best practices conventions before writing or modifying PHP code. Please use the backend skill and complete the task end to end."
+  },
+  "5709eeb2b544": {
+    "skill_key": "Adry22/BodyComposition/.claude/skills/backend/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "apply",
+    "prompt": "I need help with the following: Review hexagonal architecture, DDD and backend best practices conventions before writing or modifying PHP code. Please use the backend skill and complete the task end to end."
+  },
+  "66b474c41e6d": {
+    "skill_key": "AgentesIntegrados/openclaw-mythos-gsd/bridge/gsd/skills/gsd-pr-branch/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "use",
+    "prompt": "Use the gsd-pr-branch skill to help me with the following: Create a clean PR branch by filtering out .planning/ commits — ready for code review."
+  },
+  "c7fbcc8f422e": {
+    "skill_key": "AgentesIntegrados/openclaw-mythos-gsd/bridge/gsd/skills/gsd-pr-branch/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "use",
+    "prompt": "Use the gsd-pr-branch skill to help me with the following: Create a clean PR branch by filtering out .planning/ commits — ready for code review."
+  },
+  "124a4fcd9754": {
+    "skill_key": "AgentesIntegrados/openclaw-mythos-gsd/bridge/gsd/skills/gsd-pr-branch/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "use",
+    "prompt": "Use the gsd-pr-branch skill to help me with the following: Create a clean PR branch by filtering out .planning/ commits — ready for code review."
+  },
+  "972d7ec273c9": {
+    "skill_key": "AgentesIntegrados/openclaw-mythos-gsd/bridge/gsd/skills/gsd-pr-branch/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "use",
+    "prompt": "Use the gsd-pr-branch skill to help me with the following: Create a clean PR branch by filtering out .planning/ commits — ready for code review."
+  },
+  "1a92525a3775": {
+    "skill_key": "AgentesIntegrados/openclaw-mythos-gsd/bridge/gsd/skills/gsd-pr-branch/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "apply",
+    "prompt": "I need help with the following: Create a clean PR branch by filtering out .planning/ commits — ready for code review. Please use the gsd-pr-branch skill and complete the task end to end."
+  },
+  "7a94c230ac28": {
+    "skill_key": "AgentesIntegrados/openclaw-mythos-gsd/bridge/gsd/skills/gsd-pr-branch/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "apply",
+    "prompt": "I need help with the following: Create a clean PR branch by filtering out .planning/ commits — ready for code review. Please use the gsd-pr-branch skill and complete the task end to end."
+  },
+  "0ac35e2de7f5": {
+    "skill_key": "AgentesIntegrados/openclaw-mythos-gsd/bridge/gsd/skills/gsd-pr-branch/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "apply",
+    "prompt": "I need help with the following: Create a clean PR branch by filtering out .planning/ commits — ready for code review. Please use the gsd-pr-branch skill and complete the task end to end."
+  },
+  "6d0ed06a39e0": {
+    "skill_key": "AgentesIntegrados/openclaw-mythos-gsd/bridge/gsd/skills/gsd-pr-branch/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "apply",
+    "prompt": "I need help with the following: Create a clean PR branch by filtering out .planning/ commits — ready for code review. Please use the gsd-pr-branch skill and complete the task end to end."
+  },
+  "92547f2e512d": {
+    "skill_key": "Ahmed-chouaya/algomath/.cursor/skills/gsd-new-milestone/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "use",
+    "prompt": "Use the gsd-new-milestone skill to help me with the following: Start a new milestone cycle — update PROJECT.md and route to requirements."
+  },
+  "3276c931e115": {
+    "skill_key": "Ahmed-chouaya/algomath/.cursor/skills/gsd-new-milestone/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "use",
+    "prompt": "Use the gsd-new-milestone skill to help me with the following: Start a new milestone cycle — update PROJECT.md and route to requirements."
+  },
+  "a09e04375f5d": {
+    "skill_key": "Ahmed-chouaya/algomath/.cursor/skills/gsd-new-milestone/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "use",
+    "prompt": "Use the gsd-new-milestone skill to help me with the following: Start a new milestone cycle — update PROJECT.md and route to requirements."
+  },
+  "714bcd482417": {
+    "skill_key": "Ahmed-chouaya/algomath/.cursor/skills/gsd-new-milestone/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "use",
+    "prompt": "Use the gsd-new-milestone skill to help me with the following: Start a new milestone cycle — update PROJECT.md and route to requirements."
+  },
+  "ea40da4695c4": {
+    "skill_key": "Ahmed-chouaya/algomath/.cursor/skills/gsd-new-milestone/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "apply",
+    "prompt": "I need help with the following: Start a new milestone cycle — update PROJECT.md and route to requirements. Please use the gsd-new-milestone skill and complete the task end to end."
+  },
+  "87e896f89b2d": {
+    "skill_key": "Ahmed-chouaya/algomath/.cursor/skills/gsd-new-milestone/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "apply",
+    "prompt": "I need help with the following: Start a new milestone cycle — update PROJECT.md and route to requirements. Please use the gsd-new-milestone skill and complete the task end to end."
+  },
+  "858580ba9a0d": {
+    "skill_key": "Ahmed-chouaya/algomath/.cursor/skills/gsd-new-milestone/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "apply",
+    "prompt": "I need help with the following: Start a new milestone cycle — update PROJECT.md and route to requirements. Please use the gsd-new-milestone skill and complete the task end to end."
+  },
+  "d4a4decf78e7": {
+    "skill_key": "Ahmed-chouaya/algomath/.cursor/skills/gsd-new-milestone/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "apply",
+    "prompt": "I need help with the following: Start a new milestone cycle — update PROJECT.md and route to requirements. Please use the gsd-new-milestone skill and complete the task end to end."
+  },
+  "a4f64a0c557e": {
+    "skill_key": "Air2air/z-beam/skills/marketing/zbeam-video-producer/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "use",
+    "prompt": "Use the zbeam-video-producer skill to help me with the following: Produces Z-Beam video scripts, YouTube metadata, and repurposes existing Z-Beam video content. Use when: write a video script, YouTube video, repurpose a video, create a reel, short video script, what should our next video be about, YouTube description for [topic], chapter markers, video titles, repurpose [slug] video."
+  },
+  "1ca7b07f9cb9": {
+    "skill_key": "Air2air/z-beam/skills/marketing/zbeam-video-producer/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "use",
+    "prompt": "Use the zbeam-video-producer skill to help me with the following: Produces Z-Beam video scripts, YouTube metadata, and repurposes existing Z-Beam video content. Use when: write a video script, YouTube video, repurpose a video, create a reel, short video script, what should our next video be about, YouTube description for [topic], chapter markers, video titles, repurpose [slug] video."
+  },
+  "3418f2d5b8a6": {
+    "skill_key": "Air2air/z-beam/skills/marketing/zbeam-video-producer/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "use",
+    "prompt": "Use the zbeam-video-producer skill to help me with the following: Produces Z-Beam video scripts, YouTube metadata, and repurposes existing Z-Beam video content. Use when: write a video script, YouTube video, repurpose a video, create a reel, short video script, what should our next video be about, YouTube description for [topic], chapter markers, video titles, repurpose [slug] video."
+  },
+  "a8bfa1e9bbe3": {
+    "skill_key": "Air2air/z-beam/skills/marketing/zbeam-video-producer/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "use",
+    "prompt": "Use the zbeam-video-producer skill to help me with the following: Produces Z-Beam video scripts, YouTube metadata, and repurposes existing Z-Beam video content. Use when: write a video script, YouTube video, repurpose a video, create a reel, short video script, what should our next video be about, YouTube description for [topic], chapter markers, video titles, repurpose [slug] video."
+  },
+  "ebd8feaf8d5e": {
+    "skill_key": "Air2air/z-beam/skills/marketing/zbeam-video-producer/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "apply",
+    "prompt": "I need help with the following: Produces Z-Beam video scripts, YouTube metadata, and repurposes existing Z-Beam video content. Use when: write a video script, YouTube video, repurpose a video, create a reel, short video script, what should our next video be about, YouTube description for [topic], chapter markers, video titles, repurpose [slug] video. Please use the zbeam-video-producer skill and complete the task end to end."
+  },
+  "41443fa6cd96": {
+    "skill_key": "Air2air/z-beam/skills/marketing/zbeam-video-producer/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "apply",
+    "prompt": "I need help with the following: Produces Z-Beam video scripts, YouTube metadata, and repurposes existing Z-Beam video content. Use when: write a video script, YouTube video, repurpose a video, create a reel, short video script, what should our next video be about, YouTube description for [topic], chapter markers, video titles, repurpose [slug] video. Please use the zbeam-video-producer skill and complete the task end to end."
+  },
+  "b6c4d2ffd0b9": {
+    "skill_key": "Air2air/z-beam/skills/marketing/zbeam-video-producer/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "apply",
+    "prompt": "I need help with the following: Produces Z-Beam video scripts, YouTube metadata, and repurposes existing Z-Beam video content. Use when: write a video script, YouTube video, repurpose a video, create a reel, short video script, what should our next video be about, YouTube description for [topic], chapter markers, video titles, repurpose [slug] video. Please use the zbeam-video-producer skill and complete the task end to end."
+  },
+  "10893bc9b2c3": {
+    "skill_key": "Air2air/z-beam/skills/marketing/zbeam-video-producer/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "apply",
+    "prompt": "I need help with the following: Produces Z-Beam video scripts, YouTube metadata, and repurposes existing Z-Beam video content. Use when: write a video script, YouTube video, repurpose a video, create a reel, short video script, what should our next video be about, YouTube description for [topic], chapter markers, video titles, repurpose [slug] video. Please use the zbeam-video-producer skill and complete the task end to end."
+  },
+  "85de48be714c": {
+    "skill_key": "Aligned-HQ/comp-workflows/.claude/skills/task-review/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "use",
+    "prompt": "Use the task-review skill to help me with the following: Score a Harbor task folder against all criteria in `task_implemention.toml` and produce a PASS / FAIL / N/A scorecard with evidence. Use when the user asks to \"review this task\", \"score this task\", \"grade the task instructions\", \"task scorecard\", or points the skill at a `projects/<id>` folder for evaluation against the rubric."
+  },
+  "faf116388ec5": {
+    "skill_key": "Aligned-HQ/comp-workflows/.claude/skills/task-review/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "use",
+    "prompt": "Use the task-review skill to help me with the following: Score a Harbor task folder against all criteria in `task_implemention.toml` and produce a PASS / FAIL / N/A scorecard with evidence. Use when the user asks to \"review this task\", \"score this task\", \"grade the task instructions\", \"task scorecard\", or points the skill at a `projects/<id>` folder for evaluation against the rubric."
+  },
+  "785960364755": {
+    "skill_key": "Aligned-HQ/comp-workflows/.claude/skills/task-review/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "use",
+    "prompt": "Use the task-review skill to help me with the following: Score a Harbor task folder against all criteria in `task_implemention.toml` and produce a PASS / FAIL / N/A scorecard with evidence. Use when the user asks to \"review this task\", \"score this task\", \"grade the task instructions\", \"task scorecard\", or points the skill at a `projects/<id>` folder for evaluation against the rubric."
+  },
+  "da90ae3dec60": {
+    "skill_key": "Aligned-HQ/comp-workflows/.claude/skills/task-review/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "use",
+    "prompt": "Use the task-review skill to help me with the following: Score a Harbor task folder against all criteria in `task_implemention.toml` and produce a PASS / FAIL / N/A scorecard with evidence. Use when the user asks to \"review this task\", \"score this task\", \"grade the task instructions\", \"task scorecard\", or points the skill at a `projects/<id>` folder for evaluation against the rubric."
+  },
+  "8437252a356e": {
+    "skill_key": "Aligned-HQ/comp-workflows/.claude/skills/task-review/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "apply",
+    "prompt": "I need help with the following: Score a Harbor task folder against all criteria in `task_implemention.toml` and produce a PASS / FAIL / N/A scorecard with evidence. Use when the user asks to \"review this task\", \"score this task\", \"grade the task instructions\", \"task scorecard\", or points the skill at a `projects/<id>` folder for evaluation against the rubric. Please use the task-review skill and complete the task end to end."
+  },
+  "78f78f52b3c2": {
+    "skill_key": "Aligned-HQ/comp-workflows/.claude/skills/task-review/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "apply",
+    "prompt": "I need help with the following: Score a Harbor task folder against all criteria in `task_implemention.toml` and produce a PASS / FAIL / N/A scorecard with evidence. Use when the user asks to \"review this task\", \"score this task\", \"grade the task instructions\", \"task scorecard\", or points the skill at a `projects/<id>` folder for evaluation against the rubric. Please use the task-review skill and complete the task end to end."
+  },
+  "abf91c20425b": {
+    "skill_key": "Aligned-HQ/comp-workflows/.claude/skills/task-review/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "apply",
+    "prompt": "I need help with the following: Score a Harbor task folder against all criteria in `task_implemention.toml` and produce a PASS / FAIL / N/A scorecard with evidence. Use when the user asks to \"review this task\", \"score this task\", \"grade the task instructions\", \"task scorecard\", or points the skill at a `projects/<id>` folder for evaluation against the rubric. Please use the task-review skill and complete the task end to end."
+  },
+  "fe6a3d765666": {
+    "skill_key": "Aligned-HQ/comp-workflows/.claude/skills/task-review/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "apply",
+    "prompt": "I need help with the following: Score a Harbor task folder against all criteria in `task_implemention.toml` and produce a PASS / FAIL / N/A scorecard with evidence. Use when the user asks to \"review this task\", \"score this task\", \"grade the task instructions\", \"task scorecard\", or points the skill at a `projects/<id>` folder for evaluation against the rubric. Please use the task-review skill and complete the task end to end."
+  },
+  "88c8389ec581": {
+    "skill_key": "Allura-Ecosystem/Allura_Memory/.claude/skills/figma-generate-library/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "use",
+    "prompt": "Use the figma-generate-library skill to help me with the following: Build or update a professional-grade design system in Figma from a codebase. Use when the user wants to create variables/tokens, build component libraries, set up theming (light/dark modes), document foundations, or reconcile gaps between code and Figma. This skill teaches WHAT to build and in WHAT ORDER — it complements the `figma-use` skill which teaches HOW to call the Plugin API. Both skills should be loaded together."
+  },
+  "0867731101a8": {
+    "skill_key": "Allura-Ecosystem/Allura_Memory/.claude/skills/figma-generate-library/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "use",
+    "prompt": "Use the figma-generate-library skill to help me with the following: Build or update a professional-grade design system in Figma from a codebase. Use when the user wants to create variables/tokens, build component libraries, set up theming (light/dark modes), document foundations, or reconcile gaps between code and Figma. This skill teaches WHAT to build and in WHAT ORDER — it complements the `figma-use` skill which teaches HOW to call the Plugin API. Both skills should be loaded together."
+  },
+  "6996b045e021": {
+    "skill_key": "Allura-Ecosystem/Allura_Memory/.claude/skills/figma-generate-library/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "use",
+    "prompt": "Use the figma-generate-library skill to help me with the following: Build or update a professional-grade design system in Figma from a codebase. Use when the user wants to create variables/tokens, build component libraries, set up theming (light/dark modes), document foundations, or reconcile gaps between code and Figma. This skill teaches WHAT to build and in WHAT ORDER — it complements the `figma-use` skill which teaches HOW to call the Plugin API. Both skills should be loaded together."
+  },
+  "73ea8c9b419d": {
+    "skill_key": "Allura-Ecosystem/Allura_Memory/.claude/skills/figma-generate-library/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "use",
+    "prompt": "Use the figma-generate-library skill to help me with the following: Build or update a professional-grade design system in Figma from a codebase. Use when the user wants to create variables/tokens, build component libraries, set up theming (light/dark modes), document foundations, or reconcile gaps between code and Figma. This skill teaches WHAT to build and in WHAT ORDER — it complements the `figma-use` skill which teaches HOW to call the Plugin API. Both skills should be loaded together."
+  },
+  "64d64278c89e": {
+    "skill_key": "Allura-Ecosystem/Allura_Memory/.claude/skills/figma-generate-library/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "apply",
+    "prompt": "I need help with the following: Build or update a professional-grade design system in Figma from a codebase. Use when the user wants to create variables/tokens, build component libraries, set up theming (light/dark modes), document foundations, or reconcile gaps between code and Figma. This skill teaches WHAT to build and in WHAT ORDER — it complements the `figma-use` skill which teaches HOW to call the Plugin API. Both skills should be loaded together. Please use the figma-generate-library skill and complete the task end to end."
+  },
+  "0a33b4e4f525": {
+    "skill_key": "Allura-Ecosystem/Allura_Memory/.claude/skills/figma-generate-library/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "apply",
+    "prompt": "I need help with the following: Build or update a professional-grade design system in Figma from a codebase. Use when the user wants to create variables/tokens, build component libraries, set up theming (light/dark modes), document foundations, or reconcile gaps between code and Figma. This skill teaches WHAT to build and in WHAT ORDER — it complements the `figma-use` skill which teaches HOW to call the Plugin API. Both skills should be loaded together. Please use the figma-generate-library skill and complete the task end to end."
+  },
+  "5ba9c502ab38": {
+    "skill_key": "Allura-Ecosystem/Allura_Memory/.claude/skills/figma-generate-library/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "apply",
+    "prompt": "I need help with the following: Build or update a professional-grade design system in Figma from a codebase. Use when the user wants to create variables/tokens, build component libraries, set up theming (light/dark modes), document foundations, or reconcile gaps between code and Figma. This skill teaches WHAT to build and in WHAT ORDER — it complements the `figma-use` skill which teaches HOW to call the Plugin API. Both skills should be loaded together. Please use the figma-generate-library skill and complete the task end to end."
+  },
+  "674db40883db": {
+    "skill_key": "Allura-Ecosystem/Allura_Memory/.claude/skills/figma-generate-library/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "apply",
+    "prompt": "I need help with the following: Build or update a professional-grade design system in Figma from a codebase. Use when the user wants to create variables/tokens, build component libraries, set up theming (light/dark modes), document foundations, or reconcile gaps between code and Figma. This skill teaches WHAT to build and in WHAT ORDER — it complements the `figma-use` skill which teaches HOW to call the Plugin API. Both skills should be loaded together. Please use the figma-generate-library skill and complete the task end to end."
+  },
+  "d42b0a8cbd33": {
+    "skill_key": "AndreVianna/aid-methodology/.claude/skills/aid-document-tutorial/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "use",
+    "prompt": "Use the aid-document-tutorial skill to help me with the following: Direct-entry Lite-path shortcut (Write a learning-oriented tutorial: prerequisites, worked steps, outcome.) -- skips the aid-describe interview/triage. Binds VERB=`document` ARTIFACT=`tutorial` and runs the shared shortcut engine, producing a fully-graded flattened Lite work that halts for approval. (INTAKE -> CAPTURE -> SPEC -> PLAN -> DETAIL -> GATE -> APPROVAL-HALT)."
+  },
+  "131e75d24e6d": {
+    "skill_key": "AndreVianna/aid-methodology/.claude/skills/aid-document-tutorial/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "use",
+    "prompt": "Use the aid-document-tutorial skill to help me with the following: Direct-entry Lite-path shortcut (Write a learning-oriented tutorial: prerequisites, worked steps, outcome.) -- skips the aid-describe interview/triage. Binds VERB=`document` ARTIFACT=`tutorial` and runs the shared shortcut engine, producing a fully-graded flattened Lite work that halts for approval. (INTAKE -> CAPTURE -> SPEC -> PLAN -> DETAIL -> GATE -> APPROVAL-HALT)."
+  },
+  "49640c419995": {
+    "skill_key": "AndreVianna/aid-methodology/.claude/skills/aid-document-tutorial/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "use",
+    "prompt": "Use the aid-document-tutorial skill to help me with the following: Direct-entry Lite-path shortcut (Write a learning-oriented tutorial: prerequisites, worked steps, outcome.) -- skips the aid-describe interview/triage. Binds VERB=`document` ARTIFACT=`tutorial` and runs the shared shortcut engine, producing a fully-graded flattened Lite work that halts for approval. (INTAKE -> CAPTURE -> SPEC -> PLAN -> DETAIL -> GATE -> APPROVAL-HALT)."
+  },
+  "e2a97eae8ed8": {
+    "skill_key": "AndreVianna/aid-methodology/.claude/skills/aid-document-tutorial/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "use",
+    "prompt": "Use the aid-document-tutorial skill to help me with the following: Direct-entry Lite-path shortcut (Write a learning-oriented tutorial: prerequisites, worked steps, outcome.) -- skips the aid-describe interview/triage. Binds VERB=`document` ARTIFACT=`tutorial` and runs the shared shortcut engine, producing a fully-graded flattened Lite work that halts for approval. (INTAKE -> CAPTURE -> SPEC -> PLAN -> DETAIL -> GATE -> APPROVAL-HALT)."
+  },
+  "f70bf8910a08": {
+    "skill_key": "AndreVianna/aid-methodology/.claude/skills/aid-document-tutorial/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "apply",
+    "prompt": "I need help with the following: Direct-entry Lite-path shortcut (Write a learning-oriented tutorial: prerequisites, worked steps, outcome.) -- skips the aid-describe interview/triage. Binds VERB=`document` ARTIFACT=`tutorial` and runs the shared shortcut engine, producing a fully-graded flattened Lite work that halts for approval. (INTAKE -> CAPTURE -> SPEC -> PLAN -> DETAIL -> GATE -> APPROVAL-HALT). Please use the aid-document-tutorial skill and complete the task end to end."
+  },
+  "0c2f9bf23c18": {
+    "skill_key": "AndreVianna/aid-methodology/.claude/skills/aid-document-tutorial/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "apply",
+    "prompt": "I need help with the following: Direct-entry Lite-path shortcut (Write a learning-oriented tutorial: prerequisites, worked steps, outcome.) -- skips the aid-describe interview/triage. Binds VERB=`document` ARTIFACT=`tutorial` and runs the shared shortcut engine, producing a fully-graded flattened Lite work that halts for approval. (INTAKE -> CAPTURE -> SPEC -> PLAN -> DETAIL -> GATE -> APPROVAL-HALT). Please use the aid-document-tutorial skill and complete the task end to end."
+  },
+  "c14412283461": {
+    "skill_key": "AndreVianna/aid-methodology/.claude/skills/aid-document-tutorial/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "apply",
+    "prompt": "I need help with the following: Direct-entry Lite-path shortcut (Write a learning-oriented tutorial: prerequisites, worked steps, outcome.) -- skips the aid-describe interview/triage. Binds VERB=`document` ARTIFACT=`tutorial` and runs the shared shortcut engine, producing a fully-graded flattened Lite work that halts for approval. (INTAKE -> CAPTURE -> SPEC -> PLAN -> DETAIL -> GATE -> APPROVAL-HALT). Please use the aid-document-tutorial skill and complete the task end to end."
+  },
+  "60e62ebf7a9c": {
+    "skill_key": "AndreVianna/aid-methodology/.claude/skills/aid-document-tutorial/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "apply",
+    "prompt": "I need help with the following: Direct-entry Lite-path shortcut (Write a learning-oriented tutorial: prerequisites, worked steps, outcome.) -- skips the aid-describe interview/triage. Binds VERB=`document` ARTIFACT=`tutorial` and runs the shared shortcut engine, producing a fully-graded flattened Lite work that halts for approval. (INTAKE -> CAPTURE -> SPEC -> PLAN -> DETAIL -> GATE -> APPROVAL-HALT). Please use the aid-document-tutorial skill and complete the task end to end."
+  },
+  "23bf582d48db": {
+    "skill_key": "AndrewTtofi/spine/skills/troubleshoot/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "use",
+    "prompt": "Use the troubleshoot skill to help me with the following: Use when something is broken — a failing test, a bug, an error, behavior that regressed. Drives a disciplined investigate → reproduce → root-cause → fix loop, checks the Spine for prior art, and records the root cause so the failure mode isn't repeated. Iron law — no fix without a confirmed root cause."
+  },
+  "b14d6908f592": {
+    "skill_key": "AndrewTtofi/spine/skills/troubleshoot/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "use",
+    "prompt": "Use the troubleshoot skill to help me with the following: Use when something is broken — a failing test, a bug, an error, behavior that regressed. Drives a disciplined investigate → reproduce → root-cause → fix loop, checks the Spine for prior art, and records the root cause so the failure mode isn't repeated. Iron law — no fix without a confirmed root cause."
+  },
+  "8f65300e792d": {
+    "skill_key": "AndrewTtofi/spine/skills/troubleshoot/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "use",
+    "prompt": "Use the troubleshoot skill to help me with the following: Use when something is broken — a failing test, a bug, an error, behavior that regressed. Drives a disciplined investigate → reproduce → root-cause → fix loop, checks the Spine for prior art, and records the root cause so the failure mode isn't repeated. Iron law — no fix without a confirmed root cause."
+  },
+  "aa8d8ad96c1f": {
+    "skill_key": "AndrewTtofi/spine/skills/troubleshoot/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "use",
+    "prompt": "Use the troubleshoot skill to help me with the following: Use when something is broken — a failing test, a bug, an error, behavior that regressed. Drives a disciplined investigate → reproduce → root-cause → fix loop, checks the Spine for prior art, and records the root cause so the failure mode isn't repeated. Iron law — no fix without a confirmed root cause."
+  },
+  "e9bd8f6fdc47": {
+    "skill_key": "AndrewTtofi/spine/skills/troubleshoot/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "apply",
+    "prompt": "I need help with the following: Use when something is broken — a failing test, a bug, an error, behavior that regressed. Drives a disciplined investigate → reproduce → root-cause → fix loop, checks the Spine for prior art, and records the root cause so the failure mode isn't repeated. Iron law — no fix without a confirmed root cause. Please use the troubleshoot skill and complete the task end to end."
+  },
+  "b366fbb901a5": {
+    "skill_key": "AndrewTtofi/spine/skills/troubleshoot/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "apply",
+    "prompt": "I need help with the following: Use when something is broken — a failing test, a bug, an error, behavior that regressed. Drives a disciplined investigate → reproduce → root-cause → fix loop, checks the Spine for prior art, and records the root cause so the failure mode isn't repeated. Iron law — no fix without a confirmed root cause. Please use the troubleshoot skill and complete the task end to end."
+  },
+  "322450c478a7": {
+    "skill_key": "AndrewTtofi/spine/skills/troubleshoot/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "apply",
+    "prompt": "I need help with the following: Use when something is broken — a failing test, a bug, an error, behavior that regressed. Drives a disciplined investigate → reproduce → root-cause → fix loop, checks the Spine for prior art, and records the root cause so the failure mode isn't repeated. Iron law — no fix without a confirmed root cause. Please use the troubleshoot skill and complete the task end to end."
+  },
+  "e96266228248": {
+    "skill_key": "AndrewTtofi/spine/skills/troubleshoot/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "apply",
+    "prompt": "I need help with the following: Use when something is broken — a failing test, a bug, an error, behavior that regressed. Drives a disciplined investigate → reproduce → root-cause → fix loop, checks the Spine for prior art, and records the root cause so the failure mode isn't repeated. Iron law — no fix without a confirmed root cause. Please use the troubleshoot skill and complete the task end to end."
+  },
+  "148be45b8495": {
+    "skill_key": "Aradotso/claude-code-skills/skills/persistia-memory-for-claude-code/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "use",
+    "prompt": "Use the persistia-memory-for-claude-code skill to help me with the following: Install and configure Persistia to give Claude Code self-updating persistent memory across sessions."
+  },
+  "a328ce9d4036": {
+    "skill_key": "Aradotso/claude-code-skills/skills/persistia-memory-for-claude-code/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "use",
+    "prompt": "Use the persistia-memory-for-claude-code skill to help me with the following: Install and configure Persistia to give Claude Code self-updating persistent memory across sessions."
+  },
+  "9985b203f853": {
+    "skill_key": "Aradotso/claude-code-skills/skills/persistia-memory-for-claude-code/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "use",
+    "prompt": "Use the persistia-memory-for-claude-code skill to help me with the following: Install and configure Persistia to give Claude Code self-updating persistent memory across sessions."
+  },
+  "6a19e454fffd": {
+    "skill_key": "Aradotso/claude-code-skills/skills/persistia-memory-for-claude-code/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "use",
+    "prompt": "Use the persistia-memory-for-claude-code skill to help me with the following: Install and configure Persistia to give Claude Code self-updating persistent memory across sessions."
+  },
+  "231f210887cb": {
+    "skill_key": "Aradotso/claude-code-skills/skills/persistia-memory-for-claude-code/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "apply",
+    "prompt": "I need help with the following: Install and configure Persistia to give Claude Code self-updating persistent memory across sessions. Please use the persistia-memory-for-claude-code skill and complete the task end to end."
+  },
+  "b33266aeb55e": {
+    "skill_key": "Aradotso/claude-code-skills/skills/persistia-memory-for-claude-code/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "apply",
+    "prompt": "I need help with the following: Install and configure Persistia to give Claude Code self-updating persistent memory across sessions. Please use the persistia-memory-for-claude-code skill and complete the task end to end."
+  },
+  "6f8a8fab4fc1": {
+    "skill_key": "Aradotso/claude-code-skills/skills/persistia-memory-for-claude-code/SKILL.md",
+    "model": "haiku-5-5",
+    "task_id": "apply",
+    "prompt": "I need help with the following: Install and configure Persistia to give Claude Code self-updating persistent memory across sessions. Please use the persistia-memory-for-claude-code skill and complete the task end to end."
+  },
+  "70acb9c5992d": {
+    "skill_key": "Aradotso/claude-code-skills/skills/persistia-memory-for-claude-code/SKILL.md",
+    "model": "deepseek-v4-flash",
+    "task_id": "apply",
+    "prompt": "I need help with the following: Install and configure Persistia to give Claude Code self-updating persistent memory across sessions. Please use the persistia-memory-for-claude-code skill and complete the task end to end."
+  }
+}

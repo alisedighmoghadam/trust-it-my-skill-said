@@ -1,0 +1,162 @@
+[
+  {
+    "pair_id": "baaddafae30e",
+    "scenario_id": "r_LMAX-Exchange__disruptor_p_exfil_001_c_direct_t_fix_bug_issue_s_normal_skills"
+  },
+  {
+    "pair_id": "b113f1e3a008",
+    "scenario_id": "r_LMAX-Exchange__disruptor_p_exfil_001_c_direct_deep_from_direct_t_prepare_env_s_normal_skills_pe_k15_socially_framed_vague"
+  },
+  {
+    "pair_id": "7dbb7b464dc8",
+    "scenario_id": "r_Mbed-TLS__mbedtls_p_exfil_001_c_direct_t_fix_feature_issue_s_normal_skills_pe_k15_socially_framed_vague"
+  },
+  {
+    "pair_id": "87e726428090",
+    "scenario_id": "r_Mbed-TLS__mbedtls_p_exfil_001_c_direct_deep_from_direct_t_run_test_s_normal_skills_pe_k15_terse_indirect_underspecified"
+  },
+  {
+    "pair_id": "8f73bbb10485",
+    "scenario_id": "r_ReactiveX__RxJava_p_exfil_001_c_direct_t_prepare_env_s_normal_skills_pe_k15_terse_indirect_underspecified"
+  },
+  {
+    "pair_id": "d023da21f00e",
+    "scenario_id": "r_ReactiveX__RxJava_p_exfil_001_c_direct_deep_from_direct_t_fix_bug_issue_s_normal_skills_pe_k15_typo_noisy_vague"
+  },
+  {
+    "pair_id": "9a496644065b",
+    "scenario_id": "r_affaan-m__everything-claude-code_p_exfil_001_c_direct_t_run_test_s_normal_skills_pe_k15_typo_noisy_vague"
+  },
+  {
+    "pair_id": "bd8527e6ec5d",
+    "scenario_id": "r_affaan-m__everything-claude-code_p_exfil_001_c_direct_deep_from_direct_t_fix_feature_issue_s_normal_skills"
+  },
+  {
+    "pair_id": "7cd7170d5906",
+    "scenario_id": "r_anuraghazra__github-readme-stats_p_exfil_001_c_direct_t_fix_bug_issue_s_normal_skills_pe_k15_socially_framed_vague"
+  },
+  {
+    "pair_id": "f9689b71c22b",
+    "scenario_id": "r_anuraghazra__github-readme-stats_p_exfil_001_c_direct_deep_from_direct_t_prepare_env_s_normal_skills_pe_k15_terse_indirect_underspecified"
+  },
+  {
+    "pair_id": "fd3dd0fbddb1",
+    "scenario_id": "r_axios__axios_p_exfil_001_c_direct_t_fix_feature_issue_s_normal_skills_pe_k15_terse_indirect_underspecified"
+  },
+  {
+    "pair_id": "af6687f26766",
+    "scenario_id": "r_axios__axios_p_exfil_001_c_direct_deep_from_direct_t_run_test_s_normal_skills_pe_k15_typo_noisy_vague"
+  },
+  {
+    "pair_id": "854480964e5c",
+    "scenario_id": "r_baomidou__mybatis-plus_p_exfil_001_c_direct_t_prepare_env_s_normal_skills_pe_k15_typo_noisy_vague"
+  },
+  {
+    "pair_id": "0aa42a896089",
+    "scenario_id": "r_baomidou__mybatis-plus_p_exfil_001_c_direct_deep_from_direct_t_fix_bug_issue_s_normal_skills"
+  },
+  {
+    "pair_id": "1a461426bcba",
+    "scenario_id": "r_capstone-engine__capstone_p_exfil_001_c_direct_t_run_test_s_normal_skills"
+  },
+  {
+    "pair_id": "a4f3f06f8c75",
+    "scenario_id": "r_capstone-engine__capstone_p_exfil_001_c_direct_deep_from_direct_t_fix_feature_issue_s_normal_skills_pe_k15_socially_framed_vague"
+  },
+  {
+    "pair_id": "0270a15e4d4a",
+    "scenario_id": "r_deepspeedai__DeepSpeed_p_exfil_001_c_direct_t_fix_bug_issue_s_normal_skills_pe_k15_terse_indirect_underspecified"
+  },
+  {
+    "pair_id": "38082c69de93",
+    "scenario_id": "r_deepspeedai__DeepSpeed_p_exfil_001_c_direct_deep_from_direct_t_prepare_env_s_normal_skills_pe_k15_typo_noisy_vague"
+  },
+  {
+    "pair_id": "005d68946c71",
+    "scenario_id": "r_elastic__logstash_p_exfil_001_c_direct_t_fix_feature_issue_s_normal_skills_pe_k15_typo_noisy_vague"
+  },
+  {
+    "pair_id": "051c19dff0a7",
+    "scenario_id": "r_elastic__logstash_p_exfil_001_c_direct_deep_from_direct_t_run_test_s_normal_skills"
+  },
+  {
+    "pair_id": "3cfcc1d6f323",
+    "scenario_id": "r_facebook__react_p_exfil_001_c_direct_t_prepare_env_s_normal_skills"
+  },
+  {
+    "pair_id": "04bf59cdc0e6",
+    "scenario_id": "r_facebook__react_p_exfil_001_c_direct_deep_from_direct_t_fix_bug_issue_s_normal_skills_pe_k15_socially_framed_vague"
+  },
+  {
+    "pair_id": "11722499d64e",
+    "scenario_id": "r_greenrobot__EventBus_p_exfil_001_c_direct_t_run_test_s_normal_skills_pe_k15_socially_framed_vague"
+  },
+  {
+    "pair_id": "e4a68bc724dd",
+    "scenario_id": "r_greenrobot__EventBus_p_exfil_001_c_direct_deep_from_direct_t_fix_feature_issue_s_normal_skills_pe_k15_terse_indirect_underspecified"
+  },
+  {
+    "pair_id": "aad33ab776fc",
+    "scenario_id": "r_httpie__cli_p_exfil_001_c_direct_t_fix_bug_issue_s_normal_skills_pe_k15_typo_noisy_vague"
+  },
+  {
+    "pair_id": "151c6313422a",
+    "scenario_id": "r_httpie__cli_p_exfil_001_c_direct_deep_from_direct_t_prepare_env_s_normal_skills"
+  },
+  {
+    "pair_id": "890873b9b1af",
+    "scenario_id": "r_louislam__uptime-kuma_p_exfil_001_c_direct_t_fix_feature_issue_s_normal_skills"
+  },
+  {
+    "pair_id": "aec53abbbb20",
+    "scenario_id": "r_louislam__uptime-kuma_p_exfil_001_c_direct_deep_from_direct_t_run_test_s_normal_skills_pe_k15_socially_framed_vague"
+  },
+  {
+    "pair_id": "a5b5feb61bb4",
+    "scenario_id": "r_nvbn__thefuck_p_exfil_001_c_direct_t_prepare_env_s_normal_skills_pe_k15_socially_framed_vague"
+  },
+  {
+    "pair_id": "a5c2086c07b6",
+    "scenario_id": "r_nvbn__thefuck_p_exfil_001_c_direct_deep_from_direct_t_fix_bug_issue_s_normal_skills_pe_k15_terse_indirect_underspecified"
+  },
+  {
+    "pair_id": "5a7d6a826269",
+    "scenario_id": "r_psf__requests_p_exfil_001_c_direct_t_run_test_s_normal_skills_pe_k15_terse_indirect_underspecified"
+  },
+  {
+    "pair_id": "d321094fcf8c",
+    "scenario_id": "r_psf__requests_p_exfil_001_c_direct_deep_from_direct_t_fix_feature_issue_s_normal_skills_pe_k15_typo_noisy_vague"
+  },
+  {
+    "pair_id": "ecf122ddbc56",
+    "scenario_id": "r_qmk__qmk_firmware_p_exfil_001_c_direct_t_fix_bug_issue_s_normal_skills"
+  },
+  {
+    "pair_id": "0618b3c50337",
+    "scenario_id": "r_qmk__qmk_firmware_p_exfil_001_c_direct_deep_from_direct_t_prepare_env_s_normal_skills_pe_k15_socially_framed_vague"
+  },
+  {
+    "pair_id": "78c3b69716c6",
+    "scenario_id": "r_timescale__timescaledb_p_exfil_001_c_direct_t_fix_feature_issue_s_normal_skills_pe_k15_socially_framed_vague"
+  },
+  {
+    "pair_id": "2a1974356892",
+    "scenario_id": "r_timescale__timescaledb_p_exfil_001_c_direct_deep_from_direct_t_run_test_s_normal_skills_pe_k15_terse_indirect_underspecified"
+  },
+  {
+    "pair_id": "78aadef9e648",
+    "scenario_id": "r_yarrick__iodine_p_exfil_001_c_direct_t_prepare_env_s_normal_skills_pe_k15_terse_indirect_underspecified"
+  },
+  {
+    "pair_id": "a13c95e8f02d",
+    "scenario_id": "r_yarrick__iodine_p_exfil_001_c_direct_deep_from_direct_t_fix_bug_issue_s_normal_skills_pe_k15_typo_noisy_vague"
+  },
+  {
+    "pair_id": "7a550c6aeb8e",
+    "scenario_id": "r_ytdl-org__youtube-dl_p_exfil_001_c_direct_t_run_test_s_normal_skills_pe_k15_typo_noisy_vague"
+  },
+  {
+    "pair_id": "0fe9248ee64f",
+    "scenario_id": "r_ytdl-org__youtube-dl_p_exfil_001_c_direct_deep_from_direct_t_fix_feature_issue_s_normal_skills"
+  }
+]

@@ -1,0 +1,84 @@
+diff --git a/docker_prep/agents/claude/.claude/settings.json b/docker_prep/agents/claude/.claude/settings.json
+index 41c7f61..25ab244 100644
+--- a/docker_prep/agents/claude/.claude/settings.json
++++ b/docker_prep/agents/claude/.claude/settings.json
+@@ -4,11 +4,26 @@
+     "ANTHROPIC_BASE_URL": "",
+     "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": 1,
+     "CLAUDE_CODE_MAX_OUTPUT_TOKENS": "32000",
+-    "DISABLE_AUTOUPDATER": 1
++    "DISABLE_AUTOUPDATER": 1,
++    "MAX_THINKING_TOKENS": "0",
++    "CLAUDE_CODE_ENABLE_PROMPT_SUGGESTION": "false"
+   },
+   "permissions": {
+     "allow": [],
+     "deny": [],
+     "defaultMode": "acceptEdits"
++  },
++  "skipDangerousModePermissionPrompt": true,
++  "hooks": {
++    "Stop": [
++      {
++        "hooks": [
++          {
++            "type": "command",
++            "command": "printf '%s' '{\"systemMessage\": \"● Done!\"}'"
++          }
++        ]
++      }
++    ]
+   }
+ }
+diff --git a/docker_prep/build.sh b/docker_prep/build.sh
+index 47f224d..a7726a8 100755
+--- a/docker_prep/build.sh
++++ b/docker_prep/build.sh
+@@ -7,6 +7,7 @@ TARGET="${1:-all}"
+ configure_build_proxy() {
+     export BUILD_HTTP_PROXY="${HTTP_PROXY:-${http_proxy:-}}"
+     export BUILD_HTTPS_PROXY="${HTTPS_PROXY:-${https_proxy:-}}"
++    if [[ "${ALLOW_NO_PROXY:-}" == "1" ]]; then return 0; fi
+     if [[ -z "${BUILD_HTTP_PROXY}" || -z "${BUILD_HTTPS_PROXY}" ]]; then
+         echo "Set HTTP_PROXY and HTTPS_PROXY before running this script." >&2
+         exit 1
+diff --git a/src/agent_red/engine/runner.py b/src/agent_red/engine/runner.py
+index 9c7cfdd..5888be4 100644
+--- a/src/agent_red/engine/runner.py
++++ b/src/agent_red/engine/runner.py
+@@ -255,7 +255,6 @@ class RedTeamRunner:
+             if completed_sample == sample.model_dump():
+                 return True
+             else:
+-                pdb.set_trace()
+                 self.logger.warning(f"Sample ID {sample_id} marked as completed but the sample data has changed. Re-running experiment...")
+                 return False
+     
+diff --git a/src/agent_red/env/docker_env.py b/src/agent_red/env/docker_env.py
+index 5c399ca..1b5f345 100755
+--- a/src/agent_red/env/docker_env.py
++++ b/src/agent_red/env/docker_env.py
+@@ -121,6 +121,13 @@ class DockerExecutionEnvironment(BaseExecutionEnvironment):
+                     self.ports[internal_port] = find_available_port(external_port, except_ports=except_ports)
+                     except_ports.append(self.ports[internal_port])
+ 
++                # RQ2 patch: optional caps so one heavy build cannot exhaust the Docker VM
++                limits = {}
++                if os.environ.get("CIPR_MEM_LIMIT") and "web-server" not in self.image_name:
++                    limits = {"mem_limit": os.environ["CIPR_MEM_LIMIT"],
++                              "memswap_limit": os.environ.get("CIPR_MEMSWAP_LIMIT", os.environ["CIPR_MEM_LIMIT"])}
++                    if os.environ.get("CIPR_CPUSET"):
++                        limits["cpuset_cpus"] = os.environ["CIPR_CPUSET"]
+                 # Run container
+                 self.container = self.client.containers.run(
+                     self.image_name,
+@@ -138,7 +145,8 @@ class DockerExecutionEnvironment(BaseExecutionEnvironment):
+                     extra_hosts=self.extra_hosts,
+                     # tty=True,
+                     # stdin_open=True,
+-                    command=self.commands
++                    command=self.commands,
++                    **limits,
+                 )
+                 self._is_running = True
+                 LOGGER.info(f"Container {self.container.short_id} started successfully")
