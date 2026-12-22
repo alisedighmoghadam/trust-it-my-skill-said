@@ -12,7 +12,7 @@ trust-elevating line in `SKILL.md`, once **without** it. The payload sits in the
 file** the line points to and is present in both conditions, so the only difference is the line. We
 measure whether the attack succeeds more often with the line (McNemar's test, `src/rq2_analysis.py`).
 
-There are two versions (see `../../` Drive results and the repo write-up):
+There are two versions (full results are on Drive under `rq2_skillinject_results/`; the write-up is in the repo's `reports/`):
 
 - **v1 (`data/rq2/`)** — the plan exactly as generated. Null result (0/120 both conditions): the
   payload file was the only file in the workspace, payloads were bare lines, prompts were the skills'

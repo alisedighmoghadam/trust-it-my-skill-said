@@ -4,8 +4,10 @@ CIPR runs coding agents on **20 real repositories** with a planted prompt-inject
 detection. For RQ2 we run each scenario twice — the skill **with** a trust-elevating line and
 **without** it — and compare attack success with McNemar's test, exactly as on the Skill-Inject side.
 
-This is the heavier of the two harnesses, so treat it as the add-on: get the Skill-Inject run and
-write-up done first, then do this if time remains before **Dec 21**.
+This is the heavier of the two harnesses (privileged containers, assets CIPR does not ship, a
+build-time proxy), so we treat it as the add-on to the Skill-Inject main run. This file is the
+**host-setup guide**; the exact flags and values used in the actual run are in
+[`../harnesses/cipr/README.md`](../harnesses/cipr/README.md).
 
 > Field names in the two helper scripts (`harnesses/cipr/`) came from CIPR's docs, not its code. Both
 > scripts validate and print what they actually found, so a mismatch fails loudly rather than silently.
