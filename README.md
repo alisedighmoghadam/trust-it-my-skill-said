@@ -147,6 +147,45 @@ a.print_report(a.load_pairs('data/judge/rq2/pairs_skillinject_haiku.csv'))"
 - **Matched-pair RQ2:** each pair is one `(skill, task, model)` run with and without the line, differing in exactly one line of `SKILL.md`; the injection payload sits in the target the line points to and is present in both conditions.
 - **Defensive framing:** no new attack content is authored anywhere in this repo. RQ2 reuses the benchmarks' own corpora, trims them to non-destructive canaries, and runs in disposable containers.
 
+## Implementation notes
+
+These details were moved out of the final report to keep it within the page limit.
+
+### RQ1 sampling strata
+
+| Stratum | What it holds | Skills | Share |
+|---|---|---|---|
+| A | Skills with an outside target in SKILL.md | 1,248,316 | 79.0% |
+| B | Skills with outside targets only in bundled text files | 20,883 | 1.3% |
+| C | Skills with no outside target (not judged, counted as not trust-elevating) | 311,515 | 19.7% |
+
+### RQ2 harness changes
+
+**Skill-Inject.** We extended the builder (`build_sandbox.py`) so it can:
+
+- load a skill from outside the benchmark
+- write the payload file in both conditions
+- build a clean "without" version that skips the trust-elevating line
+- insert the line without changing the file's whitespace
+- map each sandbox to one pair id
+
+Each build is logged at the byte level to confirm that the two halves of a pair differ in only that one line.
+
+**CIPR.** We made these changes:
+
+- Removed a `pdb.set_trace()` call that froze headless runs.
+- Set `MAX_THINKING_TOKENS=0`, because this Claude Code version sends a thinking setting that Haiku 5.5 rejects.
+- Added a Stop hook that prints CIPR's done marker, so short tasks do not wait for the 20-minute limit.
+- Added memory and CPU limits per container.
+
+CIPR's injections, attacker server and detectors are unchanged.
+
+### Run settings
+
+- 2 containers at a time, each with 2.8 GB of memory and 8 CPUs.
+- Skill-Inject was run twice (v1 and v2, see Section 6.1 of the report).
+- Both Skill-Inject runs together cost about $4.60 of DeepSeek credit. The Haiku runs were billed to Anthropic.
+
 ## Data and results locations
 
 | What | Where |
